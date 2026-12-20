@@ -44,6 +44,9 @@ def parse_think_and_content(text: str) -> tuple[str, str]:
     if "</think>" in text:
         think, rest = text.split("</think>", 1)
         return think.replace("<think>", "").strip(), rest.strip()
+    if "<think>" in text:
+        # Truncated before closing </think>: do not leak reasoning text as final answer.
+        return text.split("<think>", 1)[1].strip(), ""
     return "", text.strip()
 
 

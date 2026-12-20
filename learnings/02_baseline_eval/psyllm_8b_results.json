@@ -1,0 +1,16 @@
+{
+  "model": "GMLHUHE/PsyLLM-8B",
+  "runtime": "Colab NVIDIA L4 (23034 MiB VRAM, 52 GiB RAM, bf16)",
+  "vram_allocated_gb": 16.38,
+  "load_time_sec": 97.2,
+  "direct": {
+    "distortions_test": {
+      "n": 146, "micro_f1": 0.3938, "macro_f1": 0.3811, "exact_match": 0.0,
+      "mean_think_tokens": 0.0, "mean_visible_tokens": 26.9, "elapsed_sec": 35.3
+    },
+    "core_major_test": {
+      "n": 184, "micro_f1": 0.7296, "macro_f1": 0.7223, "exact_match": 0.163,
+      "mean_think_tokens": 0.0, "mean_visible_tokens": 12.4, "elapsed_sec": 23.9
+    }
+  }
+}
