@@ -30,3 +30,19 @@ Running lab notebook for **PsyLLM-Qwen4**. Every run should record: date, runtim
   4. **`CBT-Bench` keys:** `distortions_test` (146) and `core_major_test` (184) include labels locally; `qa_test` (220) omits the answer key (evaluated via official Space).
   5. **Licensing:** Noted `PsyCoPref` is `CC-BY-NC-4.0` (non-commercial) in `README.md`.
 - **Next:** Re-run hardened `scripts/prepare_data.py` on Colab CPU, then switch Colab to **L4** for `PsyLLM-8B` baseline eval and monitor CCU usage.
+
+### 2026-12-20 — Data Prep v2 Run (Free CPU, Post-Neon Fixes)
+- **Runtime:** Google Colab (Free CPU)
+- **Compute Units Spent:** `0`
+- **Verified Outputs (`/content/psyllm_qwen4_data_v2`):**
+  - `sft_openr1_think.jsonl`: **18,167** conversations (**692** train-test leaks dropped!)
+  - `sft_annomi_high_direct.jsonl`: **110** high-quality MI sessions
+  - `eval_annomi_low_negative.jsonl`: **23** low-quality MI sessions (held out for negative eval)
+  - `dpo_psycopref_clean_direct.jsonl`: **6,922** unique-ID pairs (**4.9x smaller** than v1's 33,667!)
+    - `dropped_leak`: `315`
+    - `dropped_safety`: `743`
+    - `dropped_quality_or_margin`: `13,488`
+    - `dropped_length_ratio`: `9,802`
+    - **Avg `len_ratio`:** **`1.10`** (eliminates verbosity hacking)
+    - **Avg clinical margin:** **`10.28` / 35**
+- **Next:** Save v2 splits to Drive / private HF repo, then switch Colab runtime to **L4** for `PsyLLM-8B` baseline eval and start tracking CCU usage.
