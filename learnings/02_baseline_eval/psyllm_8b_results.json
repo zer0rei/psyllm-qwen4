@@ -12,5 +12,11 @@
       "n": 184, "micro_f1": 0.7296, "macro_f1": 0.7223, "exact_match": 0.163,
       "mean_think_tokens": 0.0, "mean_visible_tokens": 12.4, "elapsed_sec": 23.9
     }
+  },
+  "think_slice": {
+    "distortions_test": {
+      "n": 24, "max_new_tokens": 1536, "micro_f1": 0.4429, "macro_f1": 0.3911, "exact_match": 0.0,
+      "mean_think_tokens": 795.0, "mean_visible_tokens": 19.3, "truncated_in_think": 3, "elapsed_sec": 187.7
+    }
   }
 }
