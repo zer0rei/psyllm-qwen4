@@ -52,6 +52,5 @@ evaluation:
   target_eval_runtime: Colab L4 24GB (8B baseline) / A100 80GB (Qwen4)
 
 budget_notes:
-  initial_compute_units: 1200  # 2 accounts x 600 units
-  recurring_monthly_units: 400
-  planned_initial_spend: "200-450 units"
+  tracking: "total CCU spent per milestone (no account balances logged)"
+  planned_initial_spend: "~50-60 CCU (A100 40GB @ ~9.59 CCU/hr)"
