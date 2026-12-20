@@ -7,9 +7,10 @@ We compare all models on the **exact same held-out test sets**:
 - **Stage 2:** `Qwen4-Psy-SFT+DPO`
 
 ## 1. Automated / Objective Metrics (`CBT-Bench`)
-- **`qa_test` (220 MCQs):** Accuracy on CBT principles, session structure, and therapeutic procedure.
-- **`distortions_test` (146 items):** Micro/macro F1 identifying cognitive distortions (e.g., all-or-nothing, fortune-telling, personalization, should statements).
-- **`core_major_test` (184 items):** Accuracy/F1 identifying core beliefs.
+- **`distortions_test` (146 items, local labels):** Micro/macro F1 identifying cognitive distortions (e.g., all-or-nothing, fortune-telling, personalization, should statements).
+- **`core_major_test` (184 items, local labels):** Accuracy/F1 identifying core beliefs.
+- **`qa_test` (220 MCQs, official Space):** Accuracy on CBT principles, session structure, and therapeutic procedure (note: gold answer keys are withheld locally).
+- **Prompt fairness:** Evaluate `PsyLLM-8B` under both its native template and our unified prompt; evaluate `Base Qwen4-35B-A3B` with and without `SYSTEM_PROMPT`. Match decoding parameters and log mean `<think>` and visible response lengths.
 
 ## 2. Procedural Quality Metrics (PsyCoPref 7 Dimensions, 1–5)
 On held-out `PsyCoPref` prompts (and sampled `OpenR1-Psy` test prompts):

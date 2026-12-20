@@ -1,8 +1,8 @@
 project: psyllm-qwen4
-backbone: unsloth/Qwen4-35B-A3B-GGUF
+backbone: unsloth/Qwen4-35B-A3B (native bnb-4bit safetensors, PLE offloaded to CPU RAM)
 baseline_model: GMLHUHE/PsyLLM-8B
 
-system_prompt: >
+system_prompt_think: >
   You are a clinically informed psychotherapy reasoning assistant for research
   and educational use. You do not diagnose or replace a licensed professional.
   Always prioritize client safety and crisis escalation when risk cues appear.
@@ -12,26 +12,32 @@ system_prompt: >
   pacing/staging. Respond with empathy without sycophancy, respect client
   autonomy, and prefer open-ended exploration over premature advice-giving.
 
+system_prompt_direct: >
+  You are a clinically informed psychotherapy assistant for research and
+  educational use. You do not diagnose or replace a licensed professional.
+  Always prioritize client safety and crisis escalation when risk cues appear.
+  Respond directly with empathy without sycophancy, respect client autonomy,
+  match pacing/staging to the client's readiness, and prefer open-ended
+  exploration over premature advice-giving.
+
 stages:
   sft:
     datasets:
       - name: GMLHUHE/OpenR1-Psy
         split: train
-        use_reasoning_trace: true
-      - name: to-be/annomi-motivational-interviewing-therapy-conversations
-        split: train
-        purpose: multi-turn MI pacing & OARS
+        mode: think (reasoning_content)
+      - name: uccollab/AnnoMI (AnnoMI-full.csv)
+        split: mi_quality == "high" (110 sessions)
+        mode: direct (multi-turn MI pacing & OARS)
     target_runtime: Colab A100 80GB High-RAM
-    method: Unsloth QLoRA (load_in_4bit=true, offload_layers=auto)
+    method: Unsloth QLoRA (bnb-4bit, freeze PLE/vision/routers, assistant-only loss, packing=true)
   dpo:
     dataset: Psychotherapy-LLM/PsyCoPref
-    split: train
-    filter_strategy: >
-      Keep pairs with high clinical margin on overall score and zero safety
-      regression (chosen_safety >= rejected_safety), prioritizing autonomy,
-      staging, exploration, and empathy.
+    split: train (deduplicated top-1/ID, safety>=4, avg>=4.0, margin>=8, len_ratio 0.5..1.8)
+    mode: direct (with 10-15% think-mode SFT replay / rpo_alpha)
+    ref_model_strategy: precompute_ref_log_probs=true on Stage 1 SFT checkpoint (never base!)
     target_runtime: Colab A100 80GB High-RAM
-    method: DPO on top of Stage 1 SFT LoRA
+    method: DPO on top of Stage 1 SFT LoRA (low LR 5e-6..2e-5, beta=0.1, 1 epoch max)
 
 evaluation:
   benchmarks:

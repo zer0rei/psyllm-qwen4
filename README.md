@@ -13,13 +13,13 @@ We test two upgrades:
 1. **Backbone:** `Qwen4-35B-A3B` (~35B total / ~3.8B active MoE) via Unsloth QLoRA.
 2. **Alignment:** **Stage 1 SFT** (`OpenR1-Psy` + `AnnoMI` multi-turn pacing) followed by **Stage 2 DPO** on high-margin clinical preference pairs from `PsyCoPref` (7 scored dimensions: empathy, relevance, clarity, safety, exploration, autonomy, staging).
 
-## Datasets (All Public / Non-Gated on Hugging Face)
-| Role | Dataset | Size (Verified) |
-| :--- | :--- | :--- |
-| Stage 1 SFT (Reasoning) | [`GMLHUHE/OpenR1-Psy`](https://huggingface.co/datasets/GMLHUHE/OpenR1-Psy) | 18,859 train / 450 test |
-| Stage 1 SFT (MI Pacing) | [`to-be/annomi-motivational-interviewing-therapy-conversations`](https://huggingface.co/datasets/to-be/annomi-motivational-interviewing-therapy-conversations) | 133 full sessions |
-| Stage 2 DPO (Procedure) | [`Psychotherapy-LLM/PsyCoPref`](https://huggingface.co/datasets/Psychotherapy-LLM/PsyCoPref) | 34,329 train / 2,324 test |
-| Held-out Eval | [`Psychotherapy-LLM/CBT-Bench`](https://huggingface.co/datasets/Psychotherapy-LLM/CBT-Bench) | `qa_test` (220), `distortions_test` (146), `core_major_test` (184) |
+## Datasets & Licensing Notes
+| Role | Dataset | Size (Verified) | License / Caveat |
+| :--- | :--- | :--- | :--- |
+| Stage 1 SFT (Reasoning, `think` mode) | [`GMLHUHE/OpenR1-Psy`](https://huggingface.co/datasets/GMLHUHE/OpenR1-Psy) | 18,859 train / 450 test | Derived from Reddit UGC (`LRF`, `Identifying Depression`, `Dreaddit`); do not redistribute raw dumps |
+| Stage 1 SFT (MI Pacing, `direct` mode) | [`uccollab/AnnoMI`](https://github.com/uccollab/AnnoMI) (`AnnoMI-full.csv`) | **110 `high`** train / **23 `low`** negative eval | Official source retains `mi_quality` (HF mirror `to-be/...` drops it) |
+| Stage 2 DPO (Procedure, `direct` mode) | [`Psychotherapy-LLM/PsyCoPref`](https://huggingface.co/datasets/Psychotherapy-LLM/PsyCoPref) | 34,329 train → ~5K–9K clean unique-ID pairs / 2,324 test | **`CC-BY-NC-4.0` (Non-Commercial)** — Stage 2 DPO weights inherit non-commercial terms |
+| Held-out Eval | [`Psychotherapy-LLM/CBT-Bench`](https://huggingface.co/datasets/Psychotherapy-LLM/CBT-Bench) | `distortions_test` (146), `core_major_test` (184), `qa_test` (220, keys on official Space) | Research benchmark |
 
 ## Repository Structure
 - `configs/experiment_plan.yaml` — Experiment plan, splits, and compute budget.
