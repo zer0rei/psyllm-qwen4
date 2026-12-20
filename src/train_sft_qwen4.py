@@ -19,11 +19,11 @@ import re
 import time
 from pathlib import Path
 
+from unsloth import FastLanguageModel  # must be imported before trl/transformers/peft
 import pandas as pd
 import torch
 from datasets import Dataset, load_dataset
 from trl import SFTConfig, SFTTrainer
-from unsloth import FastLanguageModel
 
 MODEL_ID = "unsloth/Qwen4-35B-A3B-unsloth-bnb-4bit"
 ANNOMI_URL = "https://raw.githubusercontent.com/uccollab/AnnoMI/main/AnnoMI-full.csv"
@@ -177,7 +177,7 @@ def main() -> None:
             output_dir=str(args.out_dir),
             per_device_train_batch_size=1,
             gradient_accumulation_steps=args.grad_accum,
-            warmup_ratio=0.05,
+            warmup_steps=5,
             num_train_epochs=args.epochs,
             max_steps=args.max_steps,
             learning_rate=args.lr,
