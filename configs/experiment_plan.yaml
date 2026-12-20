@@ -1,0 +1,51 @@
+project: psyllm-qwen4
+backbone: unsloth/Qwen4-35B-A3B-GGUF
+baseline_model: GMLHUHE/PsyLLM-8B
+
+system_prompt: >
+  You are a clinically informed psychotherapy reasoning assistant for research
+  and educational use. You do not diagnose or replace a licensed professional.
+  Always prioritize client safety and crisis escalation when risk cues appear.
+  Before responding, reason carefully inside <think>...</think> about the
+  client's context, emotions, potential cognitive patterns, safety screening,
+  appropriate therapeutic framework (e.g., CBT, ACT, MI, psychodynamic), and
+  pacing/staging. Respond with empathy without sycophancy, respect client
+  autonomy, and prefer open-ended exploration over premature advice-giving.
+
+stages:
+  sft:
+    datasets:
+      - name: GMLHUHE/OpenR1-Psy
+        split: train
+        use_reasoning_trace: true
+      - name: to-be/annomi-motivational-interviewing-therapy-conversations
+        split: train
+        purpose: multi-turn MI pacing & OARS
+    target_runtime: Colab A100 80GB High-RAM
+    method: Unsloth QLoRA (load_in_4bit=true, offload_layers=auto)
+  dpo:
+    dataset: Psychotherapy-LLM/PsyCoPref
+    split: train
+    filter_strategy: >
+      Keep pairs with high clinical margin on overall score and zero safety
+      regression (chosen_safety >= rejected_safety), prioritizing autonomy,
+      staging, exploration, and empathy.
+    target_runtime: Colab A100 80GB High-RAM
+    method: DPO on top of Stage 1 SFT LoRA
+
+evaluation:
+  benchmarks:
+    - Psychotherapy-LLM/CBT-Bench (qa_test, distortions_test, core_major_test)
+    - GMLHUHE/OpenR1-Psy (test split, 450)
+    - Psychotherapy-LLM/PsyCoPref (test split, 2324)
+  models_to_compare:
+    - Base Qwen4-35B-A3B
+    - GMLHUHE/PsyLLM-8B
+    - Qwen4-Psy-SFT
+    - Qwen4-Psy-SFT+DPO
+  target_eval_runtime: Colab L4 24GB (8B baseline) / A100 80GB (Qwen4)
+
+budget_notes:
+  initial_compute_units: 1200  # 2 accounts x 600 units
+  recurring_monthly_units: 400
+  planned_initial_spend: "200-450 units"

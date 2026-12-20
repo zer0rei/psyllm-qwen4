@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Secrets / tokens
+.env
+*.token
+
+# Large artifacts & raw data
+data/raw/
+data/processed/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.gguf
+*.parquet
+*.jsonl
