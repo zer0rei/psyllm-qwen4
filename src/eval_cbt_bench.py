@@ -52,17 +52,15 @@ def parse_think_and_content(text: str) -> tuple[str, str]:
 
 def extract_labels(visible: str, vocab: list[str]) -> list[str]:
     low = visible.lower()
-    # First try strict JSON array parse.
+    # First try strict JSON array parse. If valid JSON parses to [], honor it (no fallback!).
     for m in re.finditer(r"\[[^\]]*\]", low, flags=re.S):
         try:
             arr = json.loads(m.group(0))
             if isinstance(arr, list):
-                hits = [lbl for lbl in vocab if any(str(x).strip().lower() == lbl for x in arr)]
-                if hits:
-                    return hits
+                return [lbl for lbl in vocab if any(str(x).strip().lower() == lbl for x in arr)]
         except Exception:
             pass
-    # Fallback: exact phrase presence inside visible answer.
+    # Fallback only when no valid JSON array was emitted.
     return [lbl for lbl in vocab if lbl in low]
 
 
@@ -125,7 +123,18 @@ def eval_task(
     for i in range(0, len(prompts), batch_size):
         batch_p = prompts[i:i + batch_size]
         enc = tokenizer(batch_p, return_tensors="pt", padding=True, truncation=True, max_length=2048).to(model.device)
-        gen_kwargs = dict(max_new_tokens=max_new_tokens, pad_token_id=tokenizer.eos_token_id)
+        eos_ids = list(dict.fromkeys([
+            tok_id for tok_id in [
+                tokenizer.eos_token_id,
+                tokenizer.convert_tokens_to_ids("<|im_end|>"),
+                tokenizer.convert_tokens_to_ids("<|endoftext|>"),
+            ] if tok_id is not None and tok_id >= 0
+        ]))
+        gen_kwargs = dict(
+            max_new_tokens=max_new_tokens,
+            pad_token_id=tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id,
+            eos_token_id=eos_ids if eos_ids else tokenizer.eos_token_id,
+        )
         if temperature > 0:
             gen_kwargs.update(do_sample=True, temperature=temperature, top_p=0.95)
         else:

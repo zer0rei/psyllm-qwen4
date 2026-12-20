@@ -214,8 +214,11 @@ def main() -> None:
 
     if args.auto_unassign:
         try:
+            import os
             from google.colab import runtime
-            print("[SFT] Auto-unassigning Colab runtime to save CCU.", flush=True)
+            print("[SFT] Flushing filesystem before runtime unassign...", flush=True)
+            os.sync()
+            time.sleep(30)
             runtime.unassign()
         except Exception as e:
             print(f"[SFT] Could not unassign runtime: {e}", flush=True)
