@@ -1,18 +1,32 @@
-"""Stage 2 DPO Alignment for PsyLLM-Qwen4 using Unsloth QLoRA + TRL DPOTrainer.
+"""Stage 2 DPO Alignment for PsyLLM-Qwen4 (TRL 1.20.0 + Unsloth QLoRA, single-adapter 2-pass).
 
-Implements the Gemini Neon review blueprint for A100 40GB:
-- Loads base Qwen4-35B-A3B 4-bit once, attaches Stage 1 SFT adapter TWICE:
-  - "policy" (trainable=True)
-  - "reference" (trainable=False)
-- Uses precompute_ref_log_probs=True so KL stays anchored to Stage 1 SFT (NEVER base!).
-- Adds rpo_alpha=0.5 (NLL anchor on chosen) + conservative lr=5e-6 + beta=0.1
-  to improve clinical procedure without CBT-Bench alignment tax or <think> collapse.
-- Logs Step-0 invariant reminder (expected loss ~= 0.6931, rewards/margins ~= 0.0).
-- Flushes filesystem (os.sync + sleep) before optional runtime.unassign().
+Hardened against all verified TRL 1.20.0 / Qwen4 / PEFT target_parameters invariants:
+1. Single-adapter 2-pass reference logprobs (NO dual-adapter crash on MoE `target_parameters`,
+   NO merge/re-quantize between 4-bit SFT and 4-bit DPO):
+   - Subclasses DPOTrainer (`SingleAdapterSFTDPOTrainer`) and overrides `compute_ref_log_probs`
+     to use `contextlib.nullcontext()` so Pass 1 evaluates the ACTIVE Stage 1 SFT adapter
+     (NEVER `adapter_name=None`/base!).
+   - TRL itself runs Pass 1 over BOTH `train_dataset` and `eval_dataset` using the exact same
+     collator, truncation, `bfloat16` autocast, `disable_dropout=True`, `fused_lm_head=True`,
+     and sum-over-completion log-prob reduction as Pass 2.
+2. Uses TRL 1.20.0 native API:
+   - `loss_type=["sigmoid", "sft"]` + `loss_weights=[1.0, args.sft_weight]` (replaces removed `rpo_alpha`).
+   - Removes unsupported `model_adapter_name` / `ref_adapter_name` kwargs.
+3. Step-0 invariant check:
+   - With `sft_weight > 0`, Step-0 total loss is `~0.6931 + sft_weight * chosen_nll`.
+   - `Step0SanityCallback` checks `rewards/chosen ~= 0.0` AND `rewards/rejected ~= 0.0` individually
+     (never relying on `rewards/margins` alone, since symmetric errors cancel out).
+   - Run a 1-step dry run with `--sft-weight 0 --max-steps 1` to verify raw `loss ~= 0.6931`.
+4. Exact chat-template parity with Stage 1 SFT direct mode (`AnnoMI`):
+   - Stage 1 rendered `AnnoMI` with default `apply_chat_template` (`Reasoning effort is set to high.`)
+     and empty `<think></think>` tags before the assistant content.
+   - Verified byte-for-byte with an `assert` against `apply_chat_template` at runtime.
+5. Flushes filesystem (`os.sync(); time.sleep(30)`) before optional `runtime.unassign()`.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import random
@@ -23,7 +37,9 @@ from pathlib import Path
 from unsloth import FastLanguageModel, PatchDPOTrainer  # must come before trl/transformers
 import torch
 from datasets import Dataset, load_dataset
+from transformers import TrainerCallback
 from trl import DPOConfig, DPOTrainer
+from trl.trainer.utils import disable_gradient_checkpointing
 
 BASE_MODEL_ID = "unsloth/Qwen4-35B-A3B-unsloth-bnb-4bit"
 DIMS = ["empathy", "relevance", "clarity", "safety", "exploration", "autonomy", "staging"]
@@ -43,7 +59,52 @@ def norm_text(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").strip().lower())
 
 
-def build_clean_dpo_dataset(tokenizer, min_margin: float = 8.0, seed: int = 42, max_samples: int | None = None):
+def format_direct_prompt(tokenizer, question: str) -> str:
+    """Match Stage 1 SFT direct rendering byte-for-byte.
+
+    Stage 1 `apply_chat_template(..., add_generation_prompt=False)` on AnnoMI emits:
+      <|im_start|>system\\nReasoning effort is set to high.<|im_end|>\\n
+      <|im_start|>system\\n{SYSTEM_PROMPT_DIRECT}<|im_end|>\\n
+      <|im_start|>user\\n{question}<|im_end|>\\n
+      <|im_start|>assistant\\n<think></think>{answer}<|im_end|>\\n
+    Default `add_generation_prompt=True` ends with '<think>', so appending '</think>'
+    guarantees exact parity (verified by `verify_template_parity`).
+    """
+    return tokenizer.apply_chat_template(
+        [{"role": "system", "content": SYSTEM_PROMPT_DIRECT}, {"role": "user", "content": question}],
+        tokenize=False,
+        add_generation_prompt=True,
+    ) + "</think>"
+
+
+def verify_template_parity(tokenizer) -> None:
+    sft_full = tokenizer.apply_chat_template(
+        [
+            {"role": "system", "content": SYSTEM_PROMPT_DIRECT},
+            {"role": "user", "content": "Hello"},
+            {"role": "assistant", "content": "Hi there."},
+        ],
+        tokenize=False,
+        add_generation_prompt=False,
+    )
+    dpo_full = format_direct_prompt(tokenizer, "Hello") + "Hi there.<|im_end|>\n"
+    if sft_full != dpo_full:
+        raise RuntimeError(
+            f"Chat template mismatch between Stage 1 SFT direct and Stage 2 DPO!\n"
+            f"SFT: {sft_full!r}\nDPO: {dpo_full!r}"
+        )
+    print("[DPO] Verified byte-for-byte chat template parity with Stage 1 SFT direct mode.", flush=True)
+
+
+def build_clean_dpo_datasets(
+    tokenizer,
+    min_margin: float = 8.0,
+    seed: int = 42,
+    eval_size: int = 500,
+    max_train_samples: int | None = None,
+) -> tuple[Dataset, Dataset, dict]:
+    verify_template_parity(tokenizer)
+
     test_prompts: set[str] = set()
     for ex in load_dataset("Psychotherapy-LLM/PsyCoPref", split="test"):
         if ex.get("question"):
@@ -79,15 +140,9 @@ def build_clean_dpo_dataset(tokenizer, min_margin: float = 8.0, seed: int = 42, 
         if not (0.5 <= ratio <= 1.8):
             continue
 
-        prompt_txt = tokenizer.apply_chat_template(
-            [{"role": "system", "content": SYSTEM_PROMPT_DIRECT}, {"role": "user", "content": q}],
-            tokenize=False,
-            add_generation_prompt=True,
-            enable_thinking=False,
-        )
         row = {
             "id": str(ex.get("ID")),
-            "prompt": prompt_txt,
+            "prompt": format_direct_prompt(tokenizer, q),
             "chosen": ch + "<|im_end|>\n",
             "rejected": rj + "<|im_end|>\n",
             "margin": float(margin),
@@ -99,9 +154,95 @@ def build_clean_dpo_dataset(tokenizer, min_margin: float = 8.0, seed: int = 42, 
 
     rows = list(best_by_id.values())
     random.Random(seed).shuffle(rows)
-    if max_samples:
-        rows = rows[:max_samples]
-    return Dataset.from_list([{"prompt": r["prompt"], "chosen": r["chosen"], "rejected": r["rejected"]} for r in rows]), {"kept": len(rows)}
+
+    eval_n = min(eval_size, max(0, len(rows) // 10)) if eval_size > 0 else 0
+    eval_rows = rows[:eval_n]
+    train_rows = rows[eval_n:]
+    if max_train_samples:
+        train_rows = train_rows[:max_train_samples]
+
+    cols = lambda rs: [{"prompt": r["prompt"], "chosen": r["chosen"], "rejected": r["rejected"]} for r in rs]
+    stats = {"total_clean": len(rows), "train": len(train_rows), "eval": len(eval_rows)}
+    return Dataset.from_list(cols(train_rows)), Dataset.from_list(cols(eval_rows)), stats
+
+
+class SingleAdapterSFTDPOTrainer(DPOTrainer):
+    """TRL 1.20.0 DPOTrainer that precomputes ref logprobs using the ACTIVE Stage 1 SFT adapter.
+
+    Avoids both:
+    - PEFT's single-adapter limitation with MoE `target_parameters`
+    - TRL 1.20.0's hardcoded `adapter_name="ref" if "ref" in peft_config else None` fallback
+      (which would silently use the base 4-bit model instead of Stage 1 SFT!).
+    """
+
+    def compute_ref_log_probs(self, model, inputs):
+        device = self.accelerator.device
+        _non_model_keys = {"completion_mask", "ref_chosen_logps", "ref_rejected_logps"}
+        model_kwargs = {k: v for k, v in inputs.items() if k not in _non_model_keys}
+        model_kwargs["use_cache"] = False
+        labels = inputs["input_ids"].masked_fill(inputs["completion_mask"] == 0, -100)
+
+        # Intentionally keep the ACTIVE Stage 1 SFT adapter enabled (NO disable_adapter!).
+        with (
+            torch.no_grad(),
+            disable_gradient_checkpointing(self.model, self.args.gradient_checkpointing_kwargs),
+            contextlib.nullcontext(),
+            self.accelerator.autocast(),
+        ):
+            ref_per_token_logps = model(**model_kwargs, labels=labels, fused_lm_head=True).log_probs
+
+        shift_completion_mask = inputs["completion_mask"][..., 1:]
+        ref_per_token_logps = ref_per_token_logps[:, -shift_completion_mask.size(1) :]
+        if self.ld_alpha is None:
+            ref_logps = ref_per_token_logps.sum(dim=1)
+        else:
+            comp_pos = shift_completion_mask.cumsum(dim=1)
+            comp_lens = shift_completion_mask.sum(dim=1).long()
+            chosen_lens, rejected_lens = comp_lens.chunk(2, dim=0)
+            shared_lens = torch.minimum(chosen_lens, rejected_lens)
+            shared_lens = torch.cat([shared_lens, shared_lens], dim=0).to(device)
+            shared_mask = (comp_pos > 0) & (comp_pos <= shared_lens.unsqueeze(1))
+            tail_mask = comp_pos > shared_lens.unsqueeze(1)
+            shared_logps = (ref_per_token_logps * shared_mask).sum(dim=1)
+            tail_logps = (ref_per_token_logps * tail_mask).sum(dim=1)
+            ref_logps = shared_logps + self.ld_alpha * tail_logps
+
+        return ref_logps.chunk(2, dim=0)
+
+
+class Step0SanityCallback(TrainerCallback):
+    """Logs and validates rewards/chosen and rewards/rejected individually at the first log step."""
+
+    def __init__(self, check_loss_0693: bool = False, tol: float = 0.05):
+        self.checked = False
+        self.check_loss_0693 = check_loss_0693
+        self.tol = tol
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        if self.checked or not logs:
+            return
+        if "rewards/chosen" not in logs or "rewards/rejected" not in logs:
+            return
+        self.checked = True
+        rc = float(logs["rewards/chosen"])
+        rr = float(logs["rewards/rejected"])
+        loss = float(logs.get("loss", float("nan")))
+        print(
+            f"[DPO STEP-0 CHECK] step={state.global_step} loss={loss:.4f} "
+            f"rewards/chosen={rc:.4f} rewards/rejected={rr:.4f}",
+            flush=True,
+        )
+        if state.global_step <= 1:
+            if abs(rc) > self.tol or abs(rr) > self.tol:
+                raise RuntimeError(
+                    f"Pass 1 / Pass 2 parity check FAILED at step {state.global_step}: "
+                    f"rewards/chosen={rc:.4f}, rewards/rejected={rr:.4f} (tol={self.tol})"
+                )
+            if self.check_loss_0693 and abs(loss - 0.6931) > 0.05:
+                raise RuntimeError(
+                    f"Pure DPO Step-0 loss check FAILED: loss={loss:.4f}, expected ~0.6931"
+                )
+            print("[DPO STEP-0 CHECK] PASSED!", flush=True)
 
 
 def main() -> None:
@@ -112,12 +253,15 @@ def main() -> None:
     ap.add_argument("--max-prompt-length", type=int, default=768)
     ap.add_argument("--lr", type=float, default=5e-6)
     ap.add_argument("--beta", type=float, default=0.1)
-    ap.add_argument("--rpo-alpha", type=float, default=0.5)
+    ap.add_argument("--sft-weight", type=float, default=0.5, help="Weight for 'sft' NLL anchor (0 = pure DPO)")
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--grad-accum", type=int, default=16)
+    ap.add_argument("--eval-size", type=int, default=500)
+    ap.add_argument("--eval-steps", type=int, default=100)
     ap.add_argument("--save-steps", type=int, default=100)
+    ap.add_argument("--logging-steps", type=int, default=10)
     ap.add_argument("--max-steps", type=int, default=-1)
-    ap.add_argument("--max-samples", type=int, default=None)
+    ap.add_argument("--max-train-samples", type=int, default=None)
     ap.add_argument("--auto-unassign", action="store_true")
     args = ap.parse_args()
 
@@ -134,30 +278,47 @@ def main() -> None:
         dtype=torch.bfloat16,
         offload_layers="auto",
     )
-    # Attach Stage 1 SFT adapter twice so reference policy == Stage 1 SFT (NEVER base!).
     from peft import PeftModel
+
+    # Single Stage 1 SFT adapter (supports MoE target_parameters safely, no merge/re-quantize!).
     model = PeftModel.from_pretrained(model, str(args.sft_adapter), adapter_name="policy", is_trainable=True)
-    model.load_adapter(str(args.sft_adapter), adapter_name="reference", is_trainable=False)
     model.set_adapter("policy")
+    model.print_trainable_parameters()
 
-    print("[DPO] Preparing clean unique-ID PsyCoPref dataset ...", flush=True)
-    train_ds, data_stats = build_clean_dpo_dataset(tokenizer, max_samples=args.max_samples)
+    print("[DPO] Preparing clean unique-ID PsyCoPref train + eval datasets ...", flush=True)
+    train_ds, eval_ds, data_stats = build_clean_dpo_datasets(
+        tokenizer, eval_size=args.eval_size, max_train_samples=args.max_train_samples
+    )
     print(f"[DPO] Dataset stats: {data_stats}", flush=True)
-    print("[DPO] Reminder: verify Step-0 loss ~= 0.6931 and rewards/margins ~= 0.0", flush=True)
 
+    if args.sft_weight > 0:
+        loss_type = ["sigmoid", "sft"]
+        loss_weights = [1.0, args.sft_weight]
+        print(
+            f"[DPO] Loss: {loss_type} weights={loss_weights} "
+            f"(verify Step-0 rewards/chosen ~= 0.0 AND rewards/rejected ~= 0.0; "
+            f"total loss ~= 0.6931 + {args.sft_weight} * chosen_nll)",
+            flush=True,
+        )
+    else:
+        loss_type = "sigmoid"
+        loss_weights = None
+        print("[DPO] Loss: pure 'sigmoid' (verify Step-0 loss ~= 0.6931, rewards ~= 0.0)", flush=True)
+
+    has_eval = len(eval_ds) > 0
     dpo_cfg = DPOConfig(
         output_dir=str(args.out_dir),
         per_device_train_batch_size=1,
+        per_device_eval_batch_size=1,
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.lr,
         beta=args.beta,
-        rpo_alpha=args.rpo_alpha,
-        loss_type="sigmoid",
+        loss_type=loss_type,
+        loss_weights=loss_weights,
         max_length=args.max_length,
         max_prompt_length=args.max_prompt_length,
         precompute_ref_log_probs=True,
-        model_adapter_name="policy",
-        ref_adapter_name="reference",
+        disable_dropout=True,
         num_train_epochs=args.epochs,
         max_steps=args.max_steps,
         lr_scheduler_type="cosine",
@@ -165,19 +326,23 @@ def main() -> None:
         optim="adamw_8bit",
         bf16=True,
         max_grad_norm=1.0,
-        logging_steps=10,
+        logging_steps=args.logging_steps,
+        eval_strategy="steps" if has_eval else "no",
+        eval_steps=args.eval_steps if has_eval else None,
         save_strategy="steps",
         save_steps=args.save_steps,
         save_total_limit=3,
         seed=42,
         report_to="none",
     )
-    trainer = DPOTrainer(
+    trainer = SingleAdapterSFTDPOTrainer(
         model=model,
         ref_model=None,
         args=dpo_cfg,
         train_dataset=train_ds,
+        eval_dataset=eval_ds if has_eval else None,
         processing_class=tokenizer,
+        callbacks=[Step0SanityCallback(check_loss_0693=(args.sft_weight == 0.0))],
     )
     out = trainer.train()
     elapsed = time.time() - t_start
@@ -190,6 +355,8 @@ def main() -> None:
         "base_model": BASE_MODEL_ID,
         "sft_adapter": str(args.sft_adapter),
         "data_stats": data_stats,
+        "loss_type": loss_type,
+        "loss_weights": loss_weights,
         "training_loss": round(float(out.training_loss), 4),
         "global_step": int(out.global_step),
         "elapsed_sec": round(elapsed, 1),
@@ -201,6 +368,7 @@ def main() -> None:
     if args.auto_unassign:
         try:
             from google.colab import runtime
+
             print("[DPO] Flushing filesystem before runtime unassign...", flush=True)
             os.sync()
             time.sleep(30)

@@ -183,6 +183,10 @@ def eval_task(
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
+    ap.add_argument("--adapter", type=Path, default=None, help="Optional PEFT LoRA adapter dir (unmerged)")
+    ap.add_argument("--load-in-4bit", action="store_true", help="Load base model in 4-bit via Unsloth")
+    ap.add_argument("--max-seq-length", type=int, default=2048)
+    ap.add_argument("--label", default=None, help="Optional human-readable run label")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--use-system-prompt", action="store_true")
     ap.add_argument("--enable-thinking", action="store_true")
@@ -192,14 +196,38 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None)
     args = ap.parse_args()
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, padding_side="left")
+    if args.load_in_4bit:
+        from unsloth import FastLanguageModel
+
+        model, tokenizer = FastLanguageModel.from_pretrained(
+            model_name=args.model,
+            max_seq_length=args.max_seq_length,
+            load_in_4bit=True,
+            dtype=torch.bfloat16,
+            offload_layers="auto",
+        )
+        tokenizer.padding_side = "left"
+        if args.adapter is not None:
+            from peft import PeftModel
+
+            model = PeftModel.from_pretrained(model, str(args.adapter), is_trainable=False)
+        FastLanguageModel.for_inference(model)
+    else:
+        tokenizer = AutoTokenizer.from_pretrained(args.model, padding_side="left")
+        model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype="auto", device_map="auto")
+        if args.adapter is not None:
+            from peft import PeftModel
+
+            model = PeftModel.from_pretrained(model, str(args.adapter), is_trainable=False)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype="auto", device_map="auto")
     model.eval()
 
     results = {
+        "label": args.label or (f"{args.model}+{args.adapter.name}" if args.adapter else args.model),
         "model": args.model,
+        "adapter": str(args.adapter) if args.adapter else None,
+        "load_in_4bit": args.load_in_4bit,
         "use_system_prompt": args.use_system_prompt,
         "enable_thinking": args.enable_thinking,
         "max_new_tokens": args.max_new_tokens,
