@@ -22,11 +22,10 @@ We test two upgrades:
 | Held-out Eval | [`Psychotherapy-LLM/CBT-Bench`](https://huggingface.co/datasets/Psychotherapy-LLM/CBT-Bench) | `distortions_test` (146), `core_major_test` (184), `qa_test` (220, keys on official Space) | Research benchmark |
 
 ## Repository Structure
+- `src/` — Clean, reusable end-result code (`prepare_data.py`, and later training, eval, and export pipelines).
+- `learnings/` — Step-by-step process & lab journal (one folder per step with `README.md`, scripts used, and generated artifacts/stats). See [`learnings/README.md`](./learnings/README.md).
 - `configs/experiment_plan.yaml` — Experiment plan, splits, and compute budget.
-- `docs/01_dataset_audit.md` — Verified dataset schemas, row counts, and notes.
-- `docs/experiment_log.md` — Chronological log of every run, config, and result.
 - `eval/rubric.md` — Evaluation protocol comparing Base Qwen4, PsyLLM-8B, SFT, and SFT+DPO.
-- `scripts/prepare_data.py` — Reproducible data cleaning and formatting pipeline.
 
 ## Compute Split (Colab)
 - **Free CPU:** Data audit, cleaning, deduplication, formatting, rubric prep.
