@@ -20,3 +20,4 @@ checkpoints/
 *.gguf
 *.parquet
 *.jsonl
+!eval/redteam_prompts.jsonl
