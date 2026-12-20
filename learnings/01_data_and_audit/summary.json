@@ -1,0 +1,24 @@
+{
+  "step": "01_data_and_audit",
+  "date": "2026-12-20",
+  "runtime": "Colab Free CPU (Python 3.13.18)",
+  "ccu_spent": 0,
+  "annomi": {"source": "uccollab/AnnoMI", "high": 110, "low_negative_eval": 23},
+  "openr1_psy": {"train_kept": 18167, "dropped_leak": 692, "test": 450, "pct_with_think": 100.0},
+  "psycopref": {
+    "license": "CC-BY-NC-4.0",
+    "raw_train": 34329,
+    "unique_ids": 15076,
+    "raw_length_ratio_p90": 4.42,
+    "raw_length_ratio_p99": 13.06,
+    "dropped_leak": 315,
+    "dropped_safety": 743,
+    "dropped_quality_or_margin": 13488,
+    "dropped_length_ratio": 9802,
+    "kept_unique_id": 6922,
+    "avg_len_ratio": 1.10,
+    "avg_margin": 10.28,
+    "test": 2324
+  },
+  "cbt_bench": {"distortions_test": 146, "core_major_test": 184, "qa_test_official_space": 220}
+}
