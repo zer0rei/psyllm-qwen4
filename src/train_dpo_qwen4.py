@@ -184,17 +184,26 @@ def build_clean_dpo_datasets(
             if not line.strip():
                 continue
             item = json.loads(line)
-            q_ex = (item.get("question") or "").strip()
             ch_ex = (item.get("chosen") or "").strip()
             rj_ex = (item.get("rejected") or "").strip()
-            if not q_ex or not ch_ex or not rj_ex:
+            if not ch_ex or not rj_ex:
                 continue
+            if item.get("turns"):
+                msgs = [{"role": "system", "content": SYSTEM_PROMPT_DIRECT}] + item["turns"]
+                base = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+                prompt_ex = base + "</think>" if base.rstrip().endswith("<think>") else base
+                q_ex = item["turns"][-1]["content"]
+            else:
+                q_ex = (item.get("question") or "").strip()
+                if not q_ex:
+                    continue
+                prompt_ex = format_direct_prompt(tokenizer, q_ex)
             for _ in range(max(1, extra_repeat)):
                 train_rows.append(
                     {
                         "id": str(item.get("id", f"extra_{extra_added}")),
                         "q_norm": norm_text(q_ex),
-                        "prompt": format_direct_prompt(tokenizer, q_ex),
+                        "prompt": prompt_ex,
                         "chosen": ch_ex,
                         "rejected": rj_ex,
                     }

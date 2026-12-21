@@ -1,0 +1,460 @@
+{
+  "task": "distortions_test",
+  "n": 24,
+  "exact_match": 0.0,
+  "micro_f1": 0.4262,
+  "macro_f1": 0.3951,
+  "mean_think_tokens": 17.2,
+  "mean_visible_tokens": 36.2,
+  "truncated_count": 0,
+  "elapsed_sec": 262.5,
+  "predictions": [
+    {
+      "id": "4581",
+      "gold": [
+        "fortune-telling",
+        "mental filter",
+        "personalization"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "fortune-telling",
+        "overgeneralization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 17,
+      "truncated_think": false,
+      "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"overgeneralization\"]"
+    },
+    {
+      "id": "4573",
+      "gold": [
+        "labeling",
+        "overgeneralization"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "personalization"
+      ],
+      "think_tokens": 412,
+      "visible_tokens": 11,
+      "truncated_think": false,
+      "visible": "[\"personalization\", \"all-or-nothing thinking\"]"
+    },
+    {
+      "id": "4516",
+      "gold": [
+        "fortune-telling",
+        "labeling",
+        "magnification"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "mind reading",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 44,
+      "truncated_think": false,
+      "visible": "```json\n[\"all-or-nothing thinking\", \"mind reading\", \"fortune-telling\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"magnification\"]\n```"
+    },
+    {
+      "id": "4638",
+      "gold": [
+        "emotional reasoning",
+        "should statements"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 18,
+      "truncated_think": false,
+      "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\"\n]"
+    },
+    {
+      "id": "4633",
+      "gold": [
+        "all-or-nothing thinking",
+        "personalization",
+        "should statements"
+      ],
+      "pred": [
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "mind reading",
+        "overgeneralization",
+        "personalization",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 53,
+      "truncated_think": false,
+      "visible": "```json\n[\n  \"mind reading\",\n  \"personalization\",\n  \"should statements\",\n  \"fortune-telling\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]\n```"
+    },
+    {
+      "id": "6",
+      "gold": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "overgeneralization"
+      ],
+      "pred": [
+        "fortune-telling",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 23,
+      "truncated_think": false,
+      "visible": "[\n  \"overgeneralization\",\n  \"personalization\",\n  \"fortune-telling\"\n]"
+    },
+    {
+      "id": "4606",
+      "gold": [
+        "all-or-nothing thinking",
+        "magnification",
+        "overgeneralization"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 30,
+      "truncated_think": false,
+      "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"personalization\", \"overgeneralization\", \"labeling\", \"magnification\"]"
+    },
+    {
+      "id": "4567",
+      "gold": [
+        "all-or-nothing thinking",
+        "magnification"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "overgeneralization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 12,
+      "truncated_think": false,
+      "visible": "[\"all-or-nothing thinking\", \"overgeneralization\"]"
+    },
+    {
+      "id": "4625",
+      "gold": [
+        "all-or-nothing thinking",
+        "fortune-telling",
+        "personalization"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "fortune-telling",
+        "labeling",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 45,
+      "truncated_think": false,
+      "visible": "[\n  \"all-or-nothing thinking\",\n  \"labeling\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\"\n]"
+    },
+    {
+      "id": "4655",
+      "gold": [
+        "fortune-telling",
+        "overgeneralization"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "overgeneralization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 44,
+      "truncated_think": false,
+      "visible": "```json\n[\n  \"fortune-telling\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"all-or-nothing thinking\",\n  \"magnification\"\n]\n```"
+    },
+    {
+      "id": "4634",
+      "gold": [
+        "all-or-nothing thinking",
+        "emotional reasoning"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "labeling",
+        "magnification",
+        "overgeneralization",
+        "personalization",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 51,
+      "truncated_think": false,
+      "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+    },
+    {
+      "id": "4576",
+      "gold": [
+        "fortune-telling",
+        "labeling"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "fortune-telling",
+        "magnification"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 22,
+      "truncated_think": false,
+      "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"emotional reasoning\", \"magnification\"]"
+    },
+    {
+      "id": "4526",
+      "gold": [
+        "emotional reasoning",
+        "mind reading",
+        "overgeneralization"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "mental filter",
+        "mind reading",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 69,
+      "truncated_think": false,
+      "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\",\n  \"mental filter\"\n]\n```"
+    },
+    {
+      "id": "4635",
+      "gold": [
+        "mind reading",
+        "should statements"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "magnification",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 25,
+      "truncated_think": false,
+      "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\",\n  \"magnification\"\n]"
+    },
+    {
+      "id": "4578",
+      "gold": [
+        "all-or-nothing thinking",
+        "fortune-telling",
+        "labeling"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "labeling",
+        "magnification",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 30,
+      "truncated_think": false,
+      "visible": "[\"all-or-nothing thinking\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"magnification\"]"
+    },
+    {
+      "id": "4586",
+      "gold": [
+        "fortune-telling",
+        "magnification",
+        "mind reading"
+      ],
+      "pred": [
+        "emotional reasoning",
+        "fortune-telling",
+        "mind reading",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 36,
+      "truncated_think": false,
+      "visible": "[\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\"\n]"
+    },
+    {
+      "id": "4527",
+      "gold": [
+        "labeling",
+        "personalization",
+        "should statements"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "fortune-telling",
+        "magnification",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 46,
+      "truncated_think": false,
+      "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"magnification\"\n]"
+    },
+    {
+      "id": "4644",
+      "gold": [
+        "all-or-nothing thinking",
+        "personalization"
+      ],
+      "pred": [
+        "labeling",
+        "magnification",
+        "personalization",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 28,
+      "truncated_think": false,
+      "visible": "[\n  \"should statements\",\n  \"personalization\",\n  \"labeling\",\n  \"magnification\"\n]"
+    },
+    {
+      "id": "4698",
+      "gold": [
+        "all-or-nothing thinking",
+        "labeling"
+      ],
+      "pred": [
+        "fortune-telling",
+        "labeling",
+        "personalization",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 28,
+      "truncated_think": false,
+      "visible": "[\n  \"fortune-telling\",\n  \"labeling\",\n  \"should statements\",\n  \"personalization\"\n]"
+    },
+    {
+      "id": "4650",
+      "gold": [
+        "all-or-nothing thinking",
+        "mind reading",
+        "personalization"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "mind reading",
+        "overgeneralization",
+        "personalization",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 64,
+      "truncated_think": false,
+      "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+    },
+    {
+      "id": "35",
+      "gold": [
+        "emotional reasoning",
+        "mind reading"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 30,
+      "truncated_think": false,
+      "visible": "```json\n[\"all-or-nothing thinking\", \"fortune-telling\", \"labeling\", \"should statements\", \"magnification\"]\n```"
+    },
+    {
+      "id": "4676",
+      "gold": [
+        "mind reading",
+        "personalization"
+      ],
+      "pred": [
+        "emotional reasoning",
+        "fortune-telling",
+        "mind reading",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 29,
+      "truncated_think": false,
+      "visible": "[\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\"\n]"
+    },
+    {
+      "id": "4665",
+      "gold": [
+        "emotional reasoning",
+        "fortune-telling"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "overgeneralization",
+        "personalization"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 57,
+      "truncated_think": false,
+      "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]\n```"
+    },
+    {
+      "id": "4667",
+      "gold": [
+        "should statements"
+      ],
+      "pred": [
+        "all-or-nothing thinking",
+        "emotional reasoning",
+        "fortune-telling",
+        "labeling",
+        "magnification",
+        "overgeneralization",
+        "personalization",
+        "should statements"
+      ],
+      "think_tokens": 0,
+      "visible_tokens": 58,
+      "truncated_think": false,
+      "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+    }
+  ]
+}

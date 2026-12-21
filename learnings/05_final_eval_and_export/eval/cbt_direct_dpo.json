@@ -1,0 +1,5555 @@
+{
+  "label": "Qwen4-Psy-SFT+DPO",
+  "direct_template_mode": "sft_empty_think",
+  "tasks": {
+    "distortions_test": {
+      "task": "distortions_test",
+      "n": 146,
+      "exact_match": 0.0,
+      "micro_f1": 0.4601,
+      "macro_f1": 0.4332,
+      "mean_think_tokens": 0.0,
+      "mean_visible_tokens": 33.8,
+      "truncated_count": 0,
+      "elapsed_sec": 275.1,
+      "predictions": [
+        {
+          "id": "4581",
+          "gold": [
+            "fortune-telling",
+            "mental filter",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 17,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"overgeneralization\"]"
+        },
+        {
+          "id": "4573",
+          "gold": [
+            "labeling",
+            "overgeneralization"
+          ],
+          "pred": [
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"personalization\"]"
+        },
+        {
+          "id": "4516",
+          "gold": [
+            "fortune-telling",
+            "labeling",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 35,
+          "truncated_think": false,
+          "visible": "```json\n[\"all-or-nothing thinking\", \"fortune-telling\", \"personalization\", \"emotional reasoning\", \"labeling\", \"magnification\"]\n```"
+        },
+        {
+          "id": "4638",
+          "gold": [
+            "emotional reasoning",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\"\n]"
+        },
+        {
+          "id": "4633",
+          "gold": [
+            "all-or-nothing thinking",
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 75,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\",\n  \"mental filter\"\n]\n```"
+        },
+        {
+          "id": "6",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 16,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"overgeneralization\", \"personalization\"]"
+        },
+        {
+          "id": "4606",
+          "gold": [
+            "all-or-nothing thinking",
+            "magnification",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 35,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"magnification\"]"
+        },
+        {
+          "id": "4567",
+          "gold": [
+            "all-or-nothing thinking",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 11,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"labeling\"]"
+        },
+        {
+          "id": "4625",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 51,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4655",
+          "gold": [
+            "fortune-telling",
+            "overgeneralization"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 36,
+          "truncated_think": false,
+          "visible": "[\n  \"fortune-telling\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\",\n  \"mental filter\"\n]"
+        },
+        {
+          "id": "4634",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 51,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4576",
+          "gold": [
+            "fortune-telling",
+            "labeling"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 21,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"labeling\", \"emotional reasoning\"]"
+        },
+        {
+          "id": "4526",
+          "gold": [
+            "emotional reasoning",
+            "mind reading",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 58,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4635",
+          "gold": [
+            "mind reading",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 25,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4578",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 30,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"magnification\"]"
+        },
+        {
+          "id": "4586",
+          "gold": [
+            "fortune-telling",
+            "magnification",
+            "mind reading"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 36,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\"\n]"
+        },
+        {
+          "id": "4527",
+          "gold": [
+            "labeling",
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 46,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4644",
+          "gold": [
+            "all-or-nothing thinking",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 37,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\",\n  \"personalization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4698",
+          "gold": [
+            "all-or-nothing thinking",
+            "labeling"
+          ],
+          "pred": [
+            "labeling",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 28,
+          "truncated_think": false,
+          "visible": "[\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"personalization\"\n]"
+        },
+        {
+          "id": "4650",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 64,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "35",
+          "gold": [
+            "emotional reasoning",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 36,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"fortune-telling\",\n  \"all-or-nothing thinking\",\n  \"labeling\",\n  \"personalization\"\n]\n```"
+        },
+        {
+          "id": "4676",
+          "gold": [
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "fortune-telling",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"mind reading\", \"fortune-telling\", \"personalization\"]\n```"
+        },
+        {
+          "id": "4665",
+          "gold": [
+            "emotional reasoning",
+            "fortune-telling"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 58,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4667",
+          "gold": [
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 58,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4686",
+          "gold": [
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 38,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4662",
+          "gold": [
+            "personalization"
+          ],
+          "pred": [
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 35,
+          "truncated_think": false,
+          "visible": "[\n  \"personalization\",\n  \"labeling\",\n  \"overgeneralization\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4687",
+          "gold": [
+            "all-or-nothing thinking",
+            "labeling",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "overgeneralization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 38,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"labeling\",\n  \"should statements\",\n  \"overgeneralization\"\n]"
+        },
+        {
+          "id": "4617",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "mental filter",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 31,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"mental filter\"\n]"
+        },
+        {
+          "id": "4605",
+          "gold": [
+            "emotional reasoning",
+            "labeling",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 51,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4701",
+          "gold": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 69,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\",\n  \"mental filter\"\n]\n```"
+        },
+        {
+          "id": "4616",
+          "gold": [
+            "all-or-nothing thinking",
+            "magnification",
+            "mental filter"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 31,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\",\n  \"labeling\",\n  \"fortune-telling\"\n]"
+        },
+        {
+          "id": "4563",
+          "gold": [
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "pred": [
+            "fortune-telling",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "[\"mind reading\", \"fortune-telling\", \"personalization\", \"overgeneralization\"]"
+        },
+        {
+          "id": "4681",
+          "gold": [
+            "fortune-telling",
+            "labeling",
+            "mind reading"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 47,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"labeling\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"magnification\"\n]\n```"
+        },
+        {
+          "id": "4660",
+          "gold": [
+            "magnification",
+            "should statements"
+          ],
+          "pred": [
+            "labeling",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 22,
+          "truncated_think": false,
+          "visible": "[\n  \"should statements\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4510",
+          "gold": [
+            "emotional reasoning",
+            "mind reading",
+            "overgeneralization"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 37,
+          "truncated_think": false,
+          "visible": "```json\n[\"mind reading\", \"fortune-telling\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"magnification\"]\n```"
+        },
+        {
+          "id": "4615",
+          "gold": [
+            "emotional reasoning",
+            "fortune-telling",
+            "should statements"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 23,
+          "truncated_think": false,
+          "visible": "```json\n[\"should statements\", \"emotional reasoning\", \"fortune-telling\", \"personalization\"]\n```"
+        },
+        {
+          "id": "4614",
+          "gold": [
+            "magnification",
+            "mind reading",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 31,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "13",
+          "gold": [
+            "all-or-nothing thinking",
+            "magnification",
+            "overgeneralization"
+          ],
+          "pred": [
+            "labeling",
+            "mind reading",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 22,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"labeling\",\n  \"overgeneralization\"\n]"
+        },
+        {
+          "id": "4611",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 24,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"labeling\",\n  \"personalization\"\n]"
+        },
+        {
+          "id": "4642",
+          "gold": [
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "magnification",
+            "mind reading",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 28,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"personalization\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4595",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "mind reading",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 38,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "25",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"personalization\", \"emotional reasoning\"]\n```"
+        },
+        {
+          "id": "4523",
+          "gold": [
+            "fortune-telling",
+            "magnification",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 32,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4",
+          "gold": [
+            "magnification",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 58,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4566",
+          "gold": [
+            "emotional reasoning"
+          ],
+          "pred": [],
+          "think_tokens": 0,
+          "visible_tokens": 1,
+          "truncated_think": false,
+          "visible": "[]"
+        },
+        {
+          "id": "4656",
+          "gold": [
+            "emotional reasoning",
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 61,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\",\n  \"mental filter\"\n]"
+        },
+        {
+          "id": "4579",
+          "gold": [
+            "emotional reasoning",
+            "mind reading",
+            "overgeneralization"
+          ],
+          "pred": [
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"personalization\"]"
+        },
+        {
+          "id": "4505",
+          "gold": [
+            "emotional reasoning",
+            "overgeneralization",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 58,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4692",
+          "gold": [
+            "mental filter",
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "magnification",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 45,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"all-or-nothing thinking\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4528",
+          "gold": [
+            "emotional reasoning",
+            "fortune-telling",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 52,
+          "truncated_think": false,
+          "visible": "```json\n[\"all-or-nothing thinking\", \"mind reading\", \"fortune-telling\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"should statements\", \"magnification\", \"mental filter\"]\n```"
+        },
+        {
+          "id": "4648",
+          "gold": [
+            "emotional reasoning",
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 58,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4583",
+          "gold": [
+            "fortune-telling",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "magnification"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 19,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "52",
+          "gold": [
+            "mental filter",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 70,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\",\n  \"mental filter\"\n]"
+        },
+        {
+          "id": "4520",
+          "gold": [
+            "labeling",
+            "magnification",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 52,
+          "truncated_think": false,
+          "visible": "```json\n[\"all-or-nothing thinking\", \"mind reading\", \"fortune-telling\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"should statements\", \"magnification\", \"mental filter\"]\n```"
+        },
+        {
+          "id": "4636",
+          "gold": [
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 51,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4646",
+          "gold": [
+            "emotional reasoning",
+            "mind reading",
+            "overgeneralization"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "magnification",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 29,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4518",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "magnification"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 33,
+          "truncated_think": false,
+          "visible": "[\n  \"fortune-telling\",\n  \"emotional reasoning\",\n  \"magnification\",\n  \"all-or-nothing thinking\"\n]"
+        },
+        {
+          "id": "4693",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 58,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4570",
+          "gold": [
+            "mental filter",
+            "personalization"
+          ],
+          "pred": [
+            "fortune-telling",
+            "magnification"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 17,
+          "truncated_think": false,
+          "visible": "[\n  \"fortune-telling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4651",
+          "gold": [
+            "magnification",
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 25,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"emotional reasoning\",\n  \"should statements\"\n]"
+        },
+        {
+          "id": "4596",
+          "gold": [
+            "fortune-telling",
+            "mind reading",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 64,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "42",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 43,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"labeling\",\n  \"magnification\"\n]\n```"
+        },
+        {
+          "id": "4574",
+          "gold": [
+            "fortune-telling",
+            "labeling",
+            "mind reading"
+          ],
+          "pred": [
+            "fortune-telling",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 16,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"fortune-telling\"\n]"
+        },
+        {
+          "id": "4610",
+          "gold": [
+            "labeling",
+            "mental filter",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 32,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"emotional reasoning\",\n  \"magnification\",\n  \"should statements\"\n]"
+        },
+        {
+          "id": "4525",
+          "gold": [
+            "emotional reasoning",
+            "labeling",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 31,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4598",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 10,
+          "truncated_think": false,
+          "visible": "[\"fortune-telling\", \"emotional reasoning\"]"
+        },
+        {
+          "id": "4508",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 38,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"magnification\",\n  \"should statements\",\n  \"fortune-telling\"\n]"
+        },
+        {
+          "id": "4588",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 11,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"personalization\"]"
+        },
+        {
+          "id": "20",
+          "gold": [
+            "emotional reasoning",
+            "magnification",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 17,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"overgeneralization\"]"
+        },
+        {
+          "id": "0",
+          "gold": [
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 70,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\",\n  \"mental filter\"\n]"
+        },
+        {
+          "id": "4677",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "mind reading"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 47,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"labeling\",\n  \"mind reading\",\n  \"overgeneralization\",\n  \"fortune-telling\",\n  \"magnification\",\n  \"personalization\"\n]\n```"
+        },
+        {
+          "id": "47",
+          "gold": [
+            "fortune-telling",
+            "mind reading"
+          ],
+          "pred": [
+            "fortune-telling",
+            "magnification",
+            "mental filter",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 24,
+          "truncated_think": false,
+          "visible": "```json\n[\"fortune-telling\", \"magnification\", \"mental filter\", \"overgeneralization\"]\n```"
+        },
+        {
+          "id": "4679",
+          "gold": [
+            "fortune-telling",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 17,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"magnification\"]"
+        },
+        {
+          "id": "4618",
+          "gold": [
+            "all-or-nothing thinking",
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 34,
+          "truncated_think": false,
+          "visible": "```json\n[\"should statements\", \"personalization\", \"emotional reasoning\", \"magnification\", \"all-or-nothing thinking\", \"labeling\"]\n```"
+        },
+        {
+          "id": "4678",
+          "gold": [
+            "all-or-nothing thinking"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 24,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"personalization\", \"labeling\", \"should statements\", \"fortune-telling\"]"
+        },
+        {
+          "id": "4572",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 7,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\"]"
+        },
+        {
+          "id": "54",
+          "gold": [
+            "labeling",
+            "mental filter"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 51,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "36",
+          "gold": [
+            "fortune-telling",
+            "magnification",
+            "mind reading"
+          ],
+          "pred": [
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 22,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"overgeneralization\",\n  \"personalization\"\n]"
+        },
+        {
+          "id": "4509",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "mental filter"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 30,
+          "truncated_think": false,
+          "visible": "[\n  \"fortune-telling\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4622",
+          "gold": [
+            "all-or-nothing thinking",
+            "labeling",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 30,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"should statements\", \"magnification\"]"
+        },
+        {
+          "id": "51",
+          "gold": [
+            "labeling",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 32,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4594",
+          "gold": [
+            "all-or-nothing thinking",
+            "mental filter",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "magnification",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 26,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"overgeneralization\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4639",
+          "gold": [
+            "labeling",
+            "should statements"
+          ],
+          "pred": [
+            "labeling",
+            "mind reading",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 12,
+          "truncated_think": false,
+          "visible": "[\"should statements\", \"mind reading\", \"labeling\"]"
+        },
+        {
+          "id": "4654",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "mental filter"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 32,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"magnification\",\n  \"fortune-telling\",\n  \"mental filter\"\n]"
+        },
+        {
+          "id": "26",
+          "gold": [
+            "all-or-nothing thinking",
+            "labeling",
+            "mind reading"
+          ],
+          "pred": [
+            "fortune-telling",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 16,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"fortune-telling\"\n]"
+        },
+        {
+          "id": "4522",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 75,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\",\n  \"mental filter\"\n]\n```"
+        },
+        {
+          "id": "4690",
+          "gold": [
+            "fortune-telling",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 57,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]\n```"
+        },
+        {
+          "id": "50",
+          "gold": [
+            "all-or-nothing thinking",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 52,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4506",
+          "gold": [
+            "all-or-nothing thinking",
+            "mental filter",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 20,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"labeling\", \"should statements\", \"magnification\"]"
+        },
+        {
+          "id": "58",
+          "gold": [
+            "all-or-nothing thinking",
+            "magnification",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 26,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"personalization\", \"overgeneralization\", \"magnification\"]"
+        },
+        {
+          "id": "4524",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "mind reading"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 29,
+          "truncated_think": false,
+          "visible": "[\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"should statements\"\n]"
+        },
+        {
+          "id": "4664",
+          "gold": [
+            "fortune-telling",
+            "personalization"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 29,
+          "truncated_think": false,
+          "visible": "[\n  \"fortune-telling\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "46",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading"
+          ],
+          "pred": [
+            "fortune-telling",
+            "magnification"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 15,
+          "truncated_think": false,
+          "visible": "```json\n[\"fortune-telling\", \"magnification\"]\n```"
+        },
+        {
+          "id": "4652",
+          "gold": [
+            "emotional reasoning",
+            "mental filter",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "magnification",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 33,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"overgeneralization\",\n  \"emotional reasoning\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4691",
+          "gold": [
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 31,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "10",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 28,
+          "truncated_think": false,
+          "visible": "```json\n[\"should statements\", \"labeling\", \"fortune-telling\", \"overgeneralization\", \"magnification\"]\n```"
+        },
+        {
+          "id": "23",
+          "gold": [
+            "all-or-nothing thinking",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 29,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"labeling\"\n]\n```"
+        },
+        {
+          "id": "4599",
+          "gold": [
+            "emotional reasoning",
+            "mental filter",
+            "overgeneralization"
+          ],
+          "pred": [
+            "fortune-telling"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 5,
+          "truncated_think": false,
+          "visible": "[\"fortune-telling\"]"
+        },
+        {
+          "id": "49",
+          "gold": [
+            "labeling",
+            "mind reading"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 22,
+          "truncated_think": false,
+          "visible": "```json\n[\"labeling\", \"fortune-telling\", \"mind reading\", \"personalization\"]\n```"
+        },
+        {
+          "id": "4637",
+          "gold": [
+            "fortune-telling",
+            "mental filter",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "magnification",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 37,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"personalization\",\n  \"magnification\",\n  \"all-or-nothing thinking\",\n  \"emotional reasoning\"\n]\n```"
+        },
+        {
+          "id": "4620",
+          "gold": [
+            "all-or-nothing thinking",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "magnification"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 27,
+          "truncated_think": false,
+          "visible": "```json\n[\"all-or-nothing thinking\", \"fortune-telling\", \"emotional reasoning\", \"magnification\"]\n```"
+        },
+        {
+          "id": "22",
+          "gold": [
+            "emotional reasoning",
+            "fortune-telling",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 20,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"overgeneralization\", \"labeling\", \"personalization\"]"
+        },
+        {
+          "id": "4657",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 44,
+          "truncated_think": false,
+          "visible": "```json\n[\"all-or-nothing thinking\", \"fortune-telling\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"magnification\", \"mental filter\"]\n```"
+        },
+        {
+          "id": "4694",
+          "gold": [
+            "fortune-telling",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 37,
+          "truncated_think": false,
+          "visible": "[\n  \"personalization\",\n  \"all-or-nothing thinking\",\n  \"labeling\",\n  \"fortune-telling\",\n  \"should statements\"\n]"
+        },
+        {
+          "id": "4699",
+          "gold": [
+            "emotional reasoning",
+            "mental filter",
+            "personalization"
+          ],
+          "pred": [
+            "labeling",
+            "magnification",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 28,
+          "truncated_think": false,
+          "visible": "[\n  \"personalization\",\n  \"magnification\",\n  \"labeling\",\n  \"should statements\"\n]"
+        },
+        {
+          "id": "4587",
+          "gold": [
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 25,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\"\n]"
+        },
+        {
+          "id": "4659",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 45,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4514",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "mental filter",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 38,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\",\n  \"magnification\",\n  \"fortune-telling\",\n  \"mental filter\"\n]"
+        },
+        {
+          "id": "4503",
+          "gold": [
+            "mental filter",
+            "overgeneralization",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 46,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"fortune-telling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4530",
+          "gold": [
+            "mind reading",
+            "overgeneralization",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 37,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"personalization\",\n  \"magnification\",\n  \"labeling\"\n]"
+        },
+        {
+          "id": "9",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 33,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"overgeneralization\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4643",
+          "gold": [
+            "emotional reasoning",
+            "fortune-telling"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 29,
+          "truncated_think": false,
+          "visible": "[\n  \"should statements\",\n  \"labeling\",\n  \"magnification\",\n  \"emotional reasoning\"\n]"
+        },
+        {
+          "id": "4601",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 43,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"mind reading\", \"fortune-telling\", \"personalization\", \"emotional reasoning\", \"overgeneralization\", \"labeling\", \"magnification\", \"mental filter\"]"
+        },
+        {
+          "id": "4613",
+          "gold": [
+            "labeling",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "magnification",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 20,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"labeling\", \"magnification\", \"should statements\"]"
+        },
+        {
+          "id": "4684",
+          "gold": [
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 32,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"personalization\",\n  \"fortune-telling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4671",
+          "gold": [
+            "mind reading",
+            "personalization",
+            "should statements"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "mind reading",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 34,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"personalization\",\n  \"labeling\",\n  \"fortune-telling\",\n  \"should statements\"\n]"
+        },
+        {
+          "id": "4640",
+          "gold": [
+            "all-or-nothing thinking",
+            "mental filter"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 39,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"overgeneralization\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"fortune-telling\"\n]"
+        },
+        {
+          "id": "4565",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 12,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"overgeneralization\"]"
+        },
+        {
+          "id": "4612",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "mental filter",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 24,
+          "truncated_think": false,
+          "visible": "```json\n[\"all-or-nothing thinking\", \"should statements\", \"labeling\", \"mental filter\"]\n```"
+        },
+        {
+          "id": "4670",
+          "gold": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "mental filter"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 52,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "17",
+          "gold": [
+            "all-or-nothing thinking",
+            "mental filter",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 31,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"labeling\"\n]"
+        },
+        {
+          "id": "4593",
+          "gold": [
+            "fortune-telling",
+            "mental filter",
+            "mind reading"
+          ],
+          "pred": [
+            "fortune-telling",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 22,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\"\n]"
+        },
+        {
+          "id": "4604",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 63,
+          "truncated_think": false,
+          "visible": "```json\n[\n  \"all-or-nothing thinking\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]\n```"
+        },
+        {
+          "id": "16",
+          "gold": [
+            "all-or-nothing thinking",
+            "overgeneralization"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "labeling",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 22,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"emotional reasoning\",\n  \"labeling\"\n]"
+        },
+        {
+          "id": "30",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 22,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"overgeneralization\", \"fortune-telling\", \"magnification\"]"
+        },
+        {
+          "id": "4512",
+          "gold": [
+            "fortune-telling",
+            "mental filter",
+            "overgeneralization"
+          ],
+          "pred": [
+            "fortune-telling",
+            "magnification",
+            "mental filter",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 30,
+          "truncated_think": false,
+          "visible": "[\n  \"fortune-telling\",\n  \"magnification\",\n  \"mental filter\",\n  \"overgeneralization\"\n]"
+        },
+        {
+          "id": "4674",
+          "gold": [
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 49,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4669",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 55,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4653",
+          "gold": [
+            "all-or-nothing thinking",
+            "labeling",
+            "personalization"
+          ],
+          "pred": [
+            "emotional reasoning",
+            "labeling",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 35,
+          "truncated_think": false,
+          "visible": "[\n  \"mind reading\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"labeling\",\n  \"overgeneralization\"\n]"
+        },
+        {
+          "id": "4592",
+          "gold": [
+            "fortune-telling",
+            "labeling",
+            "mind reading"
+          ],
+          "pred": [
+            "labeling",
+            "mind reading"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 15,
+          "truncated_think": false,
+          "visible": "[\n  \"labeling\",\n  \"mind reading\"\n]"
+        },
+        {
+          "id": "4575",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 11,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"labeling\"]"
+        },
+        {
+          "id": "4658",
+          "gold": [
+            "mind reading",
+            "should statements"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 64,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4688",
+          "gold": [
+            "fortune-telling",
+            "personalization"
+          ],
+          "pred": [
+            "fortune-telling",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 29,
+          "truncated_think": false,
+          "visible": "[\n  \"personalization\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"overgeneralization\"\n]"
+        },
+        {
+          "id": "11",
+          "gold": [
+            "overgeneralization",
+            "personalization"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "mind reading",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 22,
+          "truncated_think": false,
+          "visible": "```json\n[\"mind reading\", \"labeling\", \"fortune-telling\", \"personalization\"]\n```"
+        },
+        {
+          "id": "4629",
+          "gold": [
+            "labeling",
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 57,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"should statements\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "15",
+          "gold": [
+            "all-or-nothing thinking",
+            "labeling"
+          ],
+          "pred": [
+            "labeling",
+            "magnification",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "[\"labeling\", \"magnification\", \"overgeneralization\"]"
+        },
+        {
+          "id": "4647",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "labeling",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 24,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"should statements\",\n  \"labeling\"\n]"
+        },
+        {
+          "id": "4645",
+          "gold": [
+            "emotional reasoning",
+            "fortune-telling",
+            "magnification"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "magnification",
+            "mental filter",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 26,
+          "truncated_think": false,
+          "visible": "[\"all-or-nothing thinking\", \"fortune-telling\", \"overgeneralization\", \"magnification\", \"mental filter\"]"
+        },
+        {
+          "id": "53",
+          "gold": [
+            "all-or-nothing thinking",
+            "overgeneralization",
+            "should statements"
+          ],
+          "pred": [
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mental filter",
+            "mind reading",
+            "personalization",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 47,
+          "truncated_think": false,
+          "visible": "[\n  \"should statements\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"labeling\",\n  \"magnification\",\n  \"mental filter\"\n]"
+        },
+        {
+          "id": "39",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading"
+          ],
+          "pred": [
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 16,
+          "truncated_think": false,
+          "visible": "[\n  \"personalization\",\n  \"overgeneralization\"\n]"
+        },
+        {
+          "id": "1",
+          "gold": [
+            "all-or-nothing thinking",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 32,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"fortune-telling\"\n]"
+        },
+        {
+          "id": "4689",
+          "gold": [
+            "emotional reasoning",
+            "fortune-telling",
+            "mental filter"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 45,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"overgeneralization\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        },
+        {
+          "id": "4628",
+          "gold": [
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling"
+          ],
+          "pred": [
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 10,
+          "truncated_think": false,
+          "visible": "[\"catastrophizing\", \"personalization\"]"
+        },
+        {
+          "id": "4683",
+          "gold": [
+            "labeling",
+            "magnification"
+          ],
+          "pred": [
+            "labeling",
+            "overgeneralization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 16,
+          "truncated_think": false,
+          "visible": "[\n  \"labeling\",\n  \"overgeneralization\"\n]"
+        },
+        {
+          "id": "4632",
+          "gold": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "overgeneralization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "should statements"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 44,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"should statements\",\n  \"emotional reasoning\",\n  \"magnification\",\n  \"labeling\"\n]"
+        },
+        {
+          "id": "4695",
+          "gold": [
+            "all-or-nothing thinking",
+            "mind reading",
+            "personalization"
+          ],
+          "pred": [
+            "all-or-nothing thinking",
+            "emotional reasoning",
+            "fortune-telling",
+            "labeling",
+            "magnification",
+            "mind reading",
+            "overgeneralization",
+            "personalization"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 58,
+          "truncated_think": false,
+          "visible": "[\n  \"all-or-nothing thinking\",\n  \"mind reading\",\n  \"fortune-telling\",\n  \"personalization\",\n  \"emotional reasoning\",\n  \"overgeneralization\",\n  \"labeling\",\n  \"magnification\"\n]"
+        }
+      ]
+    },
+    "core_major_test": {
+      "task": "core_major_test",
+      "n": 184,
+      "exact_match": 0.25,
+      "micro_f1": 0.7717,
+      "macro_f1": 0.7586,
+      "mean_think_tokens": 0.0,
+      "mean_visible_tokens": 11.9,
+      "truncated_count": 0,
+      "elapsed_sec": 91.5,
+      "predictions": [
+        {
+          "id": "4690",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4639",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "45",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "9",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "53",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4682",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\"]\n```"
+        },
+        {
+          "id": "22",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 5,
+          "truncated_think": false,
+          "visible": "[\"unlovable\"]"
+        },
+        {
+          "id": "4510",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4569",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4574",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "4622",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4601",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4514",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4607",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4676",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4518",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4621",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4583",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4515",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4629",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4669",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "49",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "65",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "36",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4693",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4628",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4659",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4598",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "4512",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "12",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4697",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4587",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4589",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4525",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4635",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4597",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\"]\n```"
+        },
+        {
+          "id": "4694",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4637",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4655",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4595",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4658",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "48",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4667",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4644",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 8,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"worthless\"]"
+        },
+        {
+          "id": "4666",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "17",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4594",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "21",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4634",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "1",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4636",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4613",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4591",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4665",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "30",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4603",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4579",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "4606",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4633",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4701",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4580",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4678",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "42",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4689",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "14",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "5",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4513",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4527",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4516",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4675",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "47",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\"]\n```"
+        },
+        {
+          "id": "19",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "38",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "4596",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4638",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4609",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "4582",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4563",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "40",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\"]\n```"
+        },
+        {
+          "id": "4519",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4631",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "52",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4586",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4645",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "54",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4592",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "25",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "4692",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4581",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "4568",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4523",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "7",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "4699",
+          "gold": [
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4625",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "35",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4503",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4649",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4632",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "58",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4520",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "60",
+          "gold": [
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4593",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "28",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4685",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "39",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "4684",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4662",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "31",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "50",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4696",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4576",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4680",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "16",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4602",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4614",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4506",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4641",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [],
+          "think_tokens": 0,
+          "visible_tokens": 1,
+          "truncated_think": false,
+          "visible": "[]"
+        },
+        {
+          "id": "4681",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4627",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4575",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4686",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4698",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4673",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4656",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4599",
+          "gold": [
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "4674",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4530",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4651",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "8",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "20",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4691",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "3",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4610",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4584",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4654",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "4590",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "0",
+          "gold": [
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4623",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4571",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "4642",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "46",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "4600",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4504",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "6",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4695",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "24",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4605",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4526",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "15",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"worthless\"]"
+        },
+        {
+          "id": "4650",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "2",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4687",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4646",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [],
+          "think_tokens": 0,
+          "visible_tokens": 1,
+          "truncated_think": false,
+          "visible": "[]"
+        },
+        {
+          "id": "4524",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4617",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "32",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [],
+          "think_tokens": 0,
+          "visible_tokens": 1,
+          "truncated_think": false,
+          "visible": "[]"
+        },
+        {
+          "id": "4577",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "51",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4620",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "29",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 18,
+          "truncated_think": false,
+          "visible": "```json\n[\"helpless\", \"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "23",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4522",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4604",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 8,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"worthless\"]"
+        },
+        {
+          "id": "4643",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 8,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"worthless\"]"
+        },
+        {
+          "id": "4509",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4528",
+          "gold": [
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "27",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4529",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\"]"
+        },
+        {
+          "id": "66",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "26",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4508",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4683",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 9,
+          "truncated_think": false,
+          "visible": "[\"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4626",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4652",
+          "gold": [
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "64",
+          "gold": [
+            "helpless",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4517",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4619",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 4,
+          "truncated_think": false,
+          "visible": "[\"helpless\"]"
+        },
+        {
+          "id": "4640",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4661",
+          "gold": [
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4688",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4612",
+          "gold": [
+            "helpless",
+            "unlovable"
+          ],
+          "pred": [
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 14,
+          "truncated_think": false,
+          "visible": "```json\n[\"unlovable\", \"worthless\"]\n```"
+        },
+        {
+          "id": "63",
+          "gold": [
+            "helpless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        },
+        {
+          "id": "4618",
+          "gold": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "pred": [
+            "helpless",
+            "unlovable",
+            "worthless"
+          ],
+          "think_tokens": 0,
+          "visible_tokens": 13,
+          "truncated_think": false,
+          "visible": "[\"helpless\", \"unlovable\", \"worthless\"]"
+        }
+      ]
+    }
+  }
+}
