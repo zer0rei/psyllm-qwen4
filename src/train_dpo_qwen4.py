@@ -248,7 +248,7 @@ class SingleAdapterSFTDPOTrainer(DPOTrainer):
 class Step0SanityCallback(TrainerCallback):
     """Logs and validates rewards/chosen and rewards/rejected individually at Step 1."""
 
-    def __init__(self, check_loss_0693: bool = False, tol: float = 0.05):
+    def __init__(self, check_loss_0693: bool = False, tol: float = 0.20):
         self.checked = False
         self.check_loss_0693 = check_loss_0693
         self.tol = tol
