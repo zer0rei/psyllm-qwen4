@@ -38,7 +38,17 @@ from pathlib import Path
 
 from unsloth import FastLanguageModel, PatchDPOTrainer  # MUST come before trl/transformers
 
+# Bypass TRL 1.20.0's hash_module(), which copies all 36B params to CPU FP32 and SHA-256s them!
+import trl.trainer.dpo_trainer as _dpo_mod
+_dpo_mod.hash_module = lambda _module: "psyllm_qwen4_sft_fast_hash"
+
 PatchDPOTrainer()
+
+# Also patch any dynamically created module reference created by Unsloth's PatchDPOTrainer().
+import sys as _sys
+for _mname, _mobj in list(_sys.modules.items()):
+    if _mobj is not None and ("DPOTrainer" in _mname or "dpo_trainer" in _mname) and hasattr(_mobj, "hash_module"):
+        _mobj.hash_module = lambda _module: "psyllm_qwen4_sft_fast_hash"
 
 import torch
 from datasets import Dataset, load_dataset
@@ -300,10 +310,12 @@ def main() -> None:
 
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    # Bypass TRL 1.20.0's hash_module(), which copies all 36B params to CPU FP32 and SHA-256s them!
-    import trl.trainer.dpo_trainer as _dpo_mod
     sft_mtime = int(args.sft_adapter.stat().st_mtime) if args.sft_adapter.exists() else 0
-    _dpo_mod.hash_module = lambda _module: f"sft_{args.sft_adapter.name}_{sft_mtime}"
+    _fast_h = lambda _module: f"sft_{args.sft_adapter.name}_{sft_mtime}"
+    import sys as _sys
+    for _mname, _mobj in list(_sys.modules.items()):
+        if _mobj is not None and ("DPOTrainer" in _mname or "dpo_trainer" in _mname) and hasattr(_mobj, "hash_module"):
+            _mobj.hash_module = _fast_h
     t_start = time.time()
 
     print(f"[DPO] Loading base {BASE_MODEL_ID} ...", flush=True)
