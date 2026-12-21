@@ -280,9 +280,10 @@ class Step0SanityCallback(TrainerCallback):
             print("[DPO STEP-0 CHECK] PASSED!", flush=True)
 
     def on_step_end(self, args, state, control, **kwargs):
-        if state.global_step >= 1 and not self.checked:
+        # HF Trainer calls on_step_end BEFORE on_log for the current step, so guard at step >= 2.
+        if state.global_step >= 2 and not self.checked:
             raise RuntimeError(
-                "Step0SanityCallback did NOT fire by step 1! Check logging_first_step=True."
+                "Step0SanityCallback did NOT fire by step 2! Check logging_first_step=True."
             )
 
 
