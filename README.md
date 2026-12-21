@@ -6,9 +6,9 @@ An open research and learning project exploring whether pairing a stronger MoE r
 
 ---
 
-## Results Summary (`133.41 CCU` total)
+## Results Summary
 
-**TL;DR — We beat `PsyLLM-8B` convincingly, but did *not* beat Base `Qwen4-35B-A3B` overall on multi-turn therapy.**
+  **TL;DR — `Psyllm-qwen4` beats `PsyLLM-8B` convincingly, but did *not* beat Base `Qwen4-35B-A3B` overall on multi-turn therapy.**
 
 Post-training (`Stage 1 SFT → Stage 2a DPO → Stage 2b SafetyRecovery`) produced a **jagged profile**:
 - **Wins vs `PsyLLM-8B`:** **`+8.07 pts`** `distortions_test` micro F1 (`0.4745` vs `0.3938`) and **`+4.30 pts`** `core_major_test` micro F1 (`0.7726` vs `0.7296`).
