@@ -2,6 +2,8 @@
 
 An open research and learning project exploring whether pairing a stronger MoE reasoning backbone (**`Qwen4-35B-A3B`**) with **clinical procedure alignment (SFT + filtered DPO)** can outperform SFT-only psychotherapy research models like [`PsyLLM-8B`](https://github.com/Emo-gml/PsyLLM) — **and whether it actually beats Base `Qwen4-35B-A3B` itself.**
 
+- **Weights (BF16 LoRA Adapter, `v1` research checkpoint):** [`zer0rei/psyllm-qwen4` on Hugging Face](https://huggingface.co/zer0rei/psyllm-qwen4) (`1.8 GB` unmerged, `CC-BY-NC-4.0`)
+
 > **Important Safety & Scope Notice:** This is strictly a **research, educational, and clinical-training prototype**. It is **not** a medical device, does not provide clinical diagnoses, and is **not** a replacement for licensed mental health professionals or crisis intervention services. **NO-GO for unguarded clinical deployment.**
 
 ---
