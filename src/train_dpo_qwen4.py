@@ -282,6 +282,8 @@ def main() -> None:
         dtype=torch.bfloat16,
         offload_layers="auto",
     )
+    if hasattr(tokenizer, "tokenizer"):
+        tokenizer = tokenizer.tokenizer
     from peft import PeftModel
 
     # Load as "default" so save_pretrained writes directly to final_adapter/ (no nested subdir).

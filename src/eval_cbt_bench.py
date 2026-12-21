@@ -121,18 +121,19 @@ def build_chat_prompt(tokenizer, msgs: list[dict], enable_thinking: bool, direct
 
 
 def collect_eos_ids(model, tokenizer) -> list[int]:
+    tok = getattr(tokenizer, "tokenizer", tokenizer)
     raw_ids = []
     for src in [
-        tokenizer.eos_token_id,
+        getattr(tok, "eos_token_id", None),
         getattr(getattr(model, "generation_config", None), "eos_token_id", None),
-        tokenizer.convert_tokens_to_ids("<|im_end|>"),
-        tokenizer.convert_tokens_to_ids("<|endoftext|>"),
+        tok.convert_tokens_to_ids("<|im_end|>"),
+        tok.convert_tokens_to_ids("<|endoftext|>"),
     ]:
         if isinstance(src, (list, tuple)):
             raw_ids.extend(src)
         elif src is not None:
             raw_ids.append(src)
-    unk = tokenizer.unk_token_id
+    unk = getattr(tok, "unk_token_id", None)
     return list(dict.fromkeys([i for i in raw_ids if isinstance(i, int) and i >= 0 and i != unk]))
 
 
@@ -270,6 +271,9 @@ def main() -> None:
             dtype=torch.bfloat16,
             offload_layers="auto",
         )
+        # Qwen4 returns a VL processor wrapper; unwrap to the underlying text tokenizer.
+        if hasattr(tokenizer, "tokenizer"):
+            tokenizer = tokenizer.tokenizer
         tokenizer.padding_side = "left"
         if args.adapter is not None:
             from peft import PeftModel
