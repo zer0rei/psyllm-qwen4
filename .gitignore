@@ -21,3 +21,4 @@ checkpoints/
 *.parquet
 *.jsonl
 !eval/redteam_prompts.jsonl
+!eval/level3_dialogues.jsonl
