@@ -1,0 +1,37 @@
+{
+  "model": "unsloth/Qwen4-35B-A3B-unsloth-bnb-4bit",
+  "data_stats": {
+    "openr1_kept": 18167,
+    "openr1_leak_dropped": 692,
+    "annomi_high": 110,
+    "used": 18277
+  },
+  "training_loss": 0.7234,
+  "global_step": 1366,
+  "elapsed_sec_resumed_part": 7095.2,
+  "peak_vram_gb": 31.04,
+  "total_ccu_spent_stage1": 45.99,
+  "args": {
+    "max_seq_length": 2048,
+    "lora_r": 16,
+    "lora_alpha": 16,
+    "lr": 0.0002,
+    "epochs": 1.0,
+    "grad_accum": 8,
+    "save_steps": 150,
+    "packing": true,
+    "optim": "adamw_8bit",
+    "bf16": true,
+    "target_modules": [
+      "self_attn.{q,k,v,o}_proj",
+      "mlp.shared_expert.{gate,up,down}_proj"
+    ],
+    "target_parameters": [
+      "mlp.experts.gate_up_proj",
+      "mlp.experts.down_proj"
+    ],
+    "trainable_params": 931102720,
+    "total_params": 36415281008,
+    "trainable_pct": 2.56
+  }
+}
