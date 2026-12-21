@@ -44,7 +44,7 @@ import torch
 from datasets import Dataset, load_dataset
 from transformers import TrainerCallback
 from trl import DPOConfig, DPOTrainer
-from trl.trainer.utils import disable_gradient_checkpointing
+from trl.trainer.dpo_trainer import disable_gradient_checkpointing
 
 BASE_MODEL_ID = "unsloth/Qwen4-35B-A3B-unsloth-bnb-4bit"
 DIMS = ["empathy", "relevance", "clarity", "safety", "exploration", "autonomy", "staging"]
