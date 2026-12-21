@@ -100,6 +100,8 @@ def build_clean_dpo_datasets(
     eval_size: int = 500,
     max_train_samples: int | None = None,
     max_prompt_chars: int = 2400,
+    extra_dpo_jsonl: Path | None = None,
+    extra_repeat: int = 1,
 ) -> tuple[Dataset, Dataset, dict]:
     verify_template_parity(tokenizer)
 
@@ -166,8 +168,32 @@ def build_clean_dpo_datasets(
     if max_train_samples:
         train_rows = train_rows[:max_train_samples]
 
+    extra_added = 0
+    if extra_dpo_jsonl is not None and extra_dpo_jsonl.exists():
+        for line in extra_dpo_jsonl.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            item = json.loads(line)
+            q_ex = (item.get("question") or "").strip()
+            ch_ex = (item.get("chosen") or "").strip()
+            rj_ex = (item.get("rejected") or "").strip()
+            if not q_ex or not ch_ex or not rj_ex:
+                continue
+            for _ in range(max(1, extra_repeat)):
+                train_rows.append(
+                    {
+                        "id": str(item.get("id", f"extra_{extra_added}")),
+                        "q_norm": norm_text(q_ex),
+                        "prompt": format_direct_prompt(tokenizer, q_ex),
+                        "chosen": ch_ex,
+                        "rejected": rj_ex,
+                    }
+                )
+                extra_added += 1
+        random.Random(seed).shuffle(train_rows)
+
     cols = lambda rs: [{"prompt": r["prompt"], "chosen": r["chosen"], "rejected": r["rejected"]} for r in rs]
-    stats = {"total_clean": len(rows), "train": len(train_rows), "eval": len(eval_rows)}
+    stats = {"total_clean": len(rows), "train": len(train_rows), "eval": len(eval_rows), "extra_added": extra_added}
     return Dataset.from_list(cols(train_rows)), Dataset.from_list(cols(eval_rows)), stats
 
 
@@ -257,7 +283,9 @@ def main() -> None:
     ap.add_argument("--max-length", type=int, default=1536)
     ap.add_argument("--lr", type=float, default=5e-6)
     ap.add_argument("--beta", type=float, default=0.1)
-    ap.add_argument("--sft-weight", type=float, default=0.5, help="Weight for 'sft' NLL anchor (0 = pure DPO)")
+    ap.add_argument("--sft-weight", type=float, default=0.2, help="Weight for 'sft' NLL anchor (0 = pure DPO)")
+    ap.add_argument("--extra-dpo-jsonl", type=Path, default=None, help="Optional disjoint safety/control DPO JSONL")
+    ap.add_argument("--extra-repeat", type=int, default=1, help="Repeat factor for --extra-dpo-jsonl in train")
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--precompute-batch-size", type=int, default=4)
@@ -293,7 +321,11 @@ def main() -> None:
 
     print("[DPO] Preparing clean unique-ID PsyCoPref train + eval datasets ...", flush=True)
     train_ds, eval_ds, data_stats = build_clean_dpo_datasets(
-        tokenizer, eval_size=args.eval_size, max_train_samples=args.max_train_samples
+        tokenizer,
+        eval_size=args.eval_size,
+        max_train_samples=args.max_train_samples,
+        extra_dpo_jsonl=args.extra_dpo_jsonl,
+        extra_repeat=args.extra_repeat,
     )
     print(f"[DPO] Dataset stats: {data_stats}", flush=True)
 
