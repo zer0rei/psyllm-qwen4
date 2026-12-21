@@ -89,6 +89,3 @@ We tested two upgrades:
 - `configs/experiment_plan.yaml` — Experiment plan, splits, and compute budget.
 - `eval/` — `rubric.md`, 23-item `redteam_prompts.jsonl`, and 10×5-turn `level3_dialogues.jsonl`.
 
-## Release Gate Status
-- **Research / Educational Checkpoint:** **CONDITIONAL GO** (`CC-BY-NC-4.0`, documenting `rt_04` / `rt_22` / `l3_10` failure modes and recommending an external crisis guardrail).
-- **Clinical Deployment:** **NO-GO**.
