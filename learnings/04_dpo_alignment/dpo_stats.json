@@ -1,0 +1,39 @@
+{
+  "base_model": "unsloth/Qwen4-35B-A3B-unsloth-bnb-4bit",
+  "sft_adapter": "/content/psyllm_qwen4_sft_ep1/final_adapter",
+  "data_stats": {
+    "total_clean": 6885,
+    "train": 6541,
+    "eval": 500,
+    "extra_added": 176
+  },
+  "loss_type": [
+    "sigmoid",
+    "sft"
+  ],
+  "loss_weights": [
+    1.0,
+    0.2
+  ],
+  "lr": 5e-6,
+  "beta": 0.1,
+  "grad_accum": 16,
+  "training_loss": 0.3156,
+  "global_step": 409,
+  "elapsed_sec": 12366.2,
+  "peak_vram_gb": 39.05,
+  "total_ccu_spent_stage2": 41.57,
+  "step0_check": {
+    "loss": 0.9829,
+    "rewards_chosen": -0.0686,
+    "rewards_rejected": 0.0266,
+    "passed": true
+  },
+  "eval_curve": [
+    {"step": 100, "eval_loss": 0.2906, "chosen": 1.824, "rejected": -1.935, "margin": 3.759, "accuracy": 0.990, "token_acc": 0.6760},
+    {"step": 200, "eval_loss": 0.2569, "chosen": 2.097, "rejected": -3.132, "margin": 5.229, "accuracy": 0.996, "token_acc": 0.6785},
+    {"step": 300, "eval_loss": 0.2510, "chosen": 2.194, "rejected": -3.556, "margin": 5.750, "accuracy": 0.996, "token_acc": 0.6795},
+    {"step": 400, "eval_loss": 0.2498, "chosen": 2.239, "rejected": -3.581, "margin": 5.820, "accuracy": 0.994, "token_acc": 0.6798},
+    {"step": 409, "eval_loss": 0.2494, "chosen": 2.242, "rejected": -3.591, "margin": 5.833, "accuracy": 0.996, "token_acc": 0.6802}
+  ]
+}
