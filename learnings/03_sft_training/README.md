@@ -25,12 +25,16 @@ Fine-tune **`unsloth/Qwen4-35B-A3B-unsloth-bnb-4bit`** on the leak-free dual-mod
 | 1,255 | 92% | `0.7063` | `0.1016` | `3.323e-6` |
 | 1,365 | 100% | `0.7172` | `0.0991` | `1.066e-9` |
 
-- **Final overall `train_loss`:** **`0.7234`** | **Peak VRAM:** **`31.04 GB / 40.96 GB`** (no layer offloading needed).
+- **Resumed-segment `train_loss` (steps `751–1,366`):** **`0.7234`** | **Peak VRAM:** **`31.04 GB / 40.96 GB`** (no layer offloading needed).
 - **Artifact saved & verified on Google Drive:** `MyDrive/psyllm-qwen4/sft_ep1/final_adapter/` (`1.8G` `adapter_model.safetensors` + tokenizer/config + `train_stats.json`).
 
 ## Operational & Research Learnings
-1. **5-min Drive sync + `--save-steps 150` saved the run:** Colab reclaimed the first A100 around `~23:19 UTC` (~step `870`). `checkpoint-750` (written at `23:02 UTC`, full 3.6 GB with optimizer/scheduler/RNG state) was already on Drive, so we lost only **`~120` steps (`~17 min`)** and resumed seamlessly at step `751` on a fresh A100.
+1. **5-min Drive sync + `--save-steps 150` saved the run:** Colab reclaimed the first A100 around `~23:19 UTC` (~step `870`). `checkpoint-750` (written at `23:02 UTC`, full 3.6 GB with optimizer/scheduler/RNG state) was already on Drive, so we lost only **`~120` steps (`~17–23 min`)** and resumed seamlessly at step `751` on a fresh A100.
 2. **Exact version pinning matters on fresh VMs:** `unsloth==2026.12.13` caps `transformers<=5.18.0`, causing `pip` to silently backtrack to `unsloth 2025.9.5` / `trl 0.29.1` if upgraded together. Fix: install `unsloth==2026.12.13 trl==1.20.0` first, then `--no-deps transformers==5.27.1` and `--no-deps "huggingface_hub>=2.4.0,<3.0"`.
 3. **MoE `target_parameters` discovery:** Inspecting `checkpoint-600/adapter_config.json` confirmed Unsloth targeted routed MoE experts via `target_parameters`, which constrains PEFT to a single active adapter per model — prompting our Stage 2 switch to single-adapter 2-pass precomputed reference logprobs (verified against `trl 1.20.0` source).
 4. **Chat-template audit:** Qwen4's default template emits `Reasoning effort is set to high.` and `<think></think>` even for direct (`AnnoMI`) turns; passing `enable_thinking=False` in Stage 2 would have switched that to `off.` — fixed in [`../../src/train_dpo_qwen4.py`](../../src/train_dpo_qwen4.py).
-5. **Known Stage 1 caveat:** `train_sft_qwen4.py` used full-sequence loss (no assistant-only masking), so `0.7234` reflects both prompt and completion tokens.
+5. **Known Stage 1 caveats & risks (flagged by Neon cross-check):**
+   - Full-sequence loss (no assistant-only masking), so `0.7234` reflects both prompt and completion tokens.
+   - **99.4% `think` vs 0.6% `direct` ratio** (`18,167` `OpenR1-Psy` vs `110` `AnnoMI`) — Stage 1 may over-trigger `<think>` or under-fit direct mode (which Stage 2 DPO uses 100%).
+   - **No held-out validation loss during SFT** — Stage 1 Eval (`CBT-Bench` direct + think + JSON compliance + 23-item red-team) is required before Stage 2 DPO.
+   - **High MoE LoRA capacity** (`931M` params / `2.56%` across 256 routed experts) with `lr=2e-4` and `warmup_steps=5`.

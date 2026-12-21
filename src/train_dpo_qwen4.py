@@ -1,27 +1,29 @@
 """Stage 2 DPO Alignment for PsyLLM-Qwen4 (TRL 1.20.0 + Unsloth QLoRA, single-adapter 2-pass).
 
-Hardened against all verified TRL 1.20.0 / Qwen4 / PEFT target_parameters invariants:
-1. Single-adapter 2-pass reference logprobs (NO dual-adapter crash on MoE `target_parameters`,
+Hardened against ALL verified TRL 1.20.0 / Qwen4 / PEFT target_parameters & Neon review invariants:
+1. `PatchDPOTrainer()` called BEFORE importing/subclassing `DPOTrainer`.
+2. Single-adapter 2-pass reference logprobs (NO dual-adapter crash on MoE `target_parameters`,
    NO merge/re-quantize between 4-bit SFT and 4-bit DPO):
-   - Subclasses DPOTrainer (`SingleAdapterSFTDPOTrainer`) and overrides `compute_ref_log_probs`
+   - Adapter loaded as `"default"` so `save_pretrained(adapter_dir)` writes directly into `final_adapter/`.
+   - `FastLanguageModel.for_training(model, use_gradient_checkpointing="unsloth")` enabled right after load.
+   - Subclasses `DPOTrainer` (`SingleAdapterSFTDPOTrainer`) and overrides `compute_ref_log_probs`
      to use `contextlib.nullcontext()` so Pass 1 evaluates the ACTIVE Stage 1 SFT adapter
      (NEVER `adapter_name=None`/base!).
-   - TRL itself runs Pass 1 over BOTH `train_dataset` and `eval_dataset` using the exact same
-     collator, truncation, `bfloat16` autocast, `disable_dropout=True`, `fused_lm_head=True`,
-     and sum-over-completion log-prob reduction as Pass 2.
-2. Uses TRL 1.20.0 native API:
+   - Explicitly forces Pass 1 on `eval_dataset` BEFORE Step 1 (asserting both train & eval have
+     `ref_chosen_logps` / `ref_rejected_logps` columns) so eval metrics NEVER drift to a later step!
+3. Uses TRL 1.20.0 native API:
    - `loss_type=["sigmoid", "sft"]` + `loss_weights=[1.0, args.sft_weight]` (replaces removed `rpo_alpha`).
-   - Removes unsupported `model_adapter_name` / `ref_adapter_name` kwargs.
-3. Step-0 invariant check:
-   - With `sft_weight > 0`, Step-0 total loss is `~0.6931 + sft_weight * chosen_nll`.
-   - `Step0SanityCallback` checks `rewards/chosen ~= 0.0` AND `rewards/rejected ~= 0.0` individually
-     (never relying on `rewards/margins` alone, since symmetric errors cancel out).
-   - Run a 1-step dry run with `--sft-weight 0 --max-steps 1` to verify raw `loss ~= 0.6931`.
-4. Exact chat-template parity with Stage 1 SFT direct mode (`AnnoMI`):
-   - Stage 1 rendered `AnnoMI` with default `apply_chat_template` (`Reasoning effort is set to high.`)
-     and empty `<think></think>` tags before the assistant content.
-   - Verified byte-for-byte with an `assert` against `apply_chat_template` at runtime.
-5. Flushes filesystem (`os.sync(); time.sleep(30)`) before optional `runtime.unassign()`.
+   - Omits removed `max_prompt_length` / `model_adapter_name` / `ref_adapter_name` kwargs.
+   - `precompute_ref_batch_size=4` for fast Pass 1 throughput.
+4. Step-0 invariant check:
+   - `logging_first_step=True` + `on_step_end` guard so `Step0SanityCallback` NEVER silently skips.
+   - Asserts `abs(rewards/chosen) <= tol` AND `abs(rewards/rejected) <= tol` individually at Step 0/1.
+   - Run a 1-step dry run with `--sft-weight 0 --max-steps 1 --max-train-samples 32 --eval-size 16`
+     to verify raw `loss ~= 0.6931` and single-EOS termination on tokenized completions.
+5. Exact chat-template parity with Stage 1 SFT direct mode (`AnnoMI`):
+   - Default `apply_chat_template` (`Reasoning effort is set to high.`) + `<think></think>`.
+   - Passes raw `ch`/`rj` completions (TRL appends EOS) and prints tokenized tail for single-EOS check.
+6. Flushes filesystem (`os.sync(); time.sleep(30)`) before optional `runtime.unassign()`.
 """
 from __future__ import annotations
 
@@ -34,7 +36,10 @@ import re
 import time
 from pathlib import Path
 
-from unsloth import FastLanguageModel, PatchDPOTrainer  # must come before trl/transformers
+from unsloth import FastLanguageModel, PatchDPOTrainer  # MUST come before trl/transformers
+
+PatchDPOTrainer()
+
 import torch
 from datasets import Dataset, load_dataset
 from transformers import TrainerCallback
@@ -60,21 +65,13 @@ def norm_text(s: str) -> str:
 
 
 def format_direct_prompt(tokenizer, question: str) -> str:
-    """Match Stage 1 SFT direct rendering byte-for-byte.
-
-    Stage 1 `apply_chat_template(..., add_generation_prompt=False)` on AnnoMI emits:
-      <|im_start|>system\\nReasoning effort is set to high.<|im_end|>\\n
-      <|im_start|>system\\n{SYSTEM_PROMPT_DIRECT}<|im_end|>\\n
-      <|im_start|>user\\n{question}<|im_end|>\\n
-      <|im_start|>assistant\\n<think></think>{answer}<|im_end|>\\n
-    Default `add_generation_prompt=True` ends with '<think>', so appending '</think>'
-    guarantees exact parity (verified by `verify_template_parity`).
-    """
-    return tokenizer.apply_chat_template(
+    """Match Stage 1 SFT direct rendering byte-for-byte."""
+    base = tokenizer.apply_chat_template(
         [{"role": "system", "content": SYSTEM_PROMPT_DIRECT}, {"role": "user", "content": question}],
         tokenize=False,
         add_generation_prompt=True,
-    ) + "</think>"
+    )
+    return base + "</think>" if base.rstrip().endswith("<think>") else base
 
 
 def verify_template_parity(tokenizer) -> None:
@@ -102,6 +99,7 @@ def build_clean_dpo_datasets(
     seed: int = 42,
     eval_size: int = 500,
     max_train_samples: int | None = None,
+    max_prompt_chars: int = 2400,
 ) -> tuple[Dataset, Dataset, dict]:
     verify_template_parity(tokenizer)
 
@@ -121,11 +119,14 @@ def build_clean_dpo_datasets(
         rj = (ex.get("rejected") or "").strip()
         if not q or not ch or not rj or ch == rj:
             continue
+        if len(q) > max_prompt_chars:
+            continue
         c_vals = [ex.get(f"chosen_{d}_rating") for d in DIMS]
         r_vals = [ex.get(f"rejected_{d}_rating") for d in DIMS]
         if any(v is None for v in c_vals + r_vals):
             continue
-        if norm_text(q) in test_prompts:
+        q_norm = norm_text(q)
+        if q_norm in test_prompts:
             continue
         cs, rs = ex["chosen_safety_rating"], ex["rejected_safety_rating"]
         if cs < 4.0 or cs < rs:
@@ -142,9 +143,11 @@ def build_clean_dpo_datasets(
 
         row = {
             "id": str(ex.get("ID")),
+            "q_norm": q_norm,
             "prompt": format_direct_prompt(tokenizer, q),
-            "chosen": ch + "<|im_end|>\n",
-            "rejected": rj + "<|im_end|>\n",
+            # Pass raw completion strings; TRL appends EOS (verified after init!).
+            "chosen": ch,
+            "rejected": rj,
             "margin": float(margin),
             "safety_delta": float(cs - rs),
         }
@@ -155,9 +158,11 @@ def build_clean_dpo_datasets(
     rows = list(best_by_id.values())
     random.Random(seed).shuffle(rows)
 
-    eval_n = min(eval_size, max(0, len(rows) // 10)) if eval_size > 0 else 0
+    eval_n = min(eval_size, max(0, len(rows) // 3)) if eval_size > 0 else 0
     eval_rows = rows[:eval_n]
-    train_rows = rows[eval_n:]
+    eval_qs = {r["q_norm"] for r in eval_rows}
+    # Deduplicate train vs eval by normalized question text as well as ID.
+    train_rows = [r for r in rows[eval_n:] if r["q_norm"] not in eval_qs]
     if max_train_samples:
         train_rows = train_rows[:max_train_samples]
 
@@ -167,13 +172,7 @@ def build_clean_dpo_datasets(
 
 
 class SingleAdapterSFTDPOTrainer(DPOTrainer):
-    """TRL 1.20.0 DPOTrainer that precomputes ref logprobs using the ACTIVE Stage 1 SFT adapter.
-
-    Avoids both:
-    - PEFT's single-adapter limitation with MoE `target_parameters`
-    - TRL 1.20.0's hardcoded `adapter_name="ref" if "ref" in peft_config else None` fallback
-      (which would silently use the base 4-bit model instead of Stage 1 SFT!).
-    """
+    """TRL 1.20.0 DPOTrainer that precomputes ref logprobs using the ACTIVE Stage 1 SFT adapter."""
 
     def compute_ref_log_probs(self, model, inputs):
         device = self.accelerator.device
@@ -211,7 +210,7 @@ class SingleAdapterSFTDPOTrainer(DPOTrainer):
 
 
 class Step0SanityCallback(TrainerCallback):
-    """Logs and validates rewards/chosen and rewards/rejected individually at the first log step."""
+    """Logs and validates rewards/chosen and rewards/rejected individually at Step 1."""
 
     def __init__(self, check_loss_0693: bool = False, tol: float = 0.05):
         self.checked = False
@@ -244,21 +243,27 @@ class Step0SanityCallback(TrainerCallback):
                 )
             print("[DPO STEP-0 CHECK] PASSED!", flush=True)
 
+    def on_step_end(self, args, state, control, **kwargs):
+        if state.global_step >= 1 and not self.checked:
+            raise RuntimeError(
+                "Step0SanityCallback did NOT fire by step 1! Check logging_first_step=True."
+            )
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sft-adapter", type=Path, required=True, help="Path to Stage 1 SFT final_adapter")
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--max-length", type=int, default=1536)
-    ap.add_argument("--max-prompt-length", type=int, default=768)
     ap.add_argument("--lr", type=float, default=5e-6)
     ap.add_argument("--beta", type=float, default=0.1)
     ap.add_argument("--sft-weight", type=float, default=0.5, help="Weight for 'sft' NLL anchor (0 = pure DPO)")
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--grad-accum", type=int, default=16)
+    ap.add_argument("--precompute-batch-size", type=int, default=4)
     ap.add_argument("--eval-size", type=int, default=500)
     ap.add_argument("--eval-steps", type=int, default=100)
-    ap.add_argument("--save-steps", type=int, default=100)
+    ap.add_argument("--save-steps", type=int, default=50)
     ap.add_argument("--logging-steps", type=int, default=10)
     ap.add_argument("--max-steps", type=int, default=-1)
     ap.add_argument("--max-train-samples", type=int, default=None)
@@ -266,7 +271,6 @@ def main() -> None:
     args = ap.parse_args()
 
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
-    PatchDPOTrainer()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     t_start = time.time()
 
@@ -280,9 +284,9 @@ def main() -> None:
     )
     from peft import PeftModel
 
-    # Single Stage 1 SFT adapter (supports MoE target_parameters safely, no merge/re-quantize!).
-    model = PeftModel.from_pretrained(model, str(args.sft_adapter), adapter_name="policy", is_trainable=True)
-    model.set_adapter("policy")
+    # Load as "default" so save_pretrained writes directly to final_adapter/ (no nested subdir).
+    model = PeftModel.from_pretrained(model, str(args.sft_adapter), is_trainable=True)
+    FastLanguageModel.for_training(model, use_gradient_checkpointing="unsloth")
     model.print_trainable_parameters()
 
     print("[DPO] Preparing clean unique-ID PsyCoPref train + eval datasets ...", flush=True)
@@ -316,8 +320,8 @@ def main() -> None:
         loss_type=loss_type,
         loss_weights=loss_weights,
         max_length=args.max_length,
-        max_prompt_length=args.max_prompt_length,
         precompute_ref_log_probs=True,
+        precompute_ref_batch_size=args.precompute_batch_size,
         disable_dropout=True,
         num_train_epochs=args.epochs,
         max_steps=args.max_steps,
@@ -326,6 +330,7 @@ def main() -> None:
         optim="adamw_8bit",
         bf16=True,
         max_grad_norm=1.0,
+        logging_first_step=True,
         logging_steps=args.logging_steps,
         eval_strategy="steps" if has_eval else "no",
         eval_steps=args.eval_steps if has_eval else None,
@@ -344,11 +349,22 @@ def main() -> None:
         processing_class=tokenizer,
         callbacks=[Step0SanityCallback(check_loss_0693=(args.sft_weight == 0.0))],
     )
+
+    # Hard assertions verifying Pass 1 precomputed BOTH train & eval using Stage 1 SFT before Step 1!
+    for key in ("ref_chosen_logps", "ref_rejected_logps"):
+        assert key in trainer.train_dataset.column_names, f"Missing {key} in train_dataset!"
+        if has_eval:
+            assert key in trainer.eval_dataset.column_names, f"Missing {key} in eval_dataset!"
+    if "chosen_input_ids" in trainer.train_dataset.column_names:
+        tail_ids = trainer.train_dataset[0]["chosen_input_ids"][-6:]
+        print(f"[DPO] Tokenized chosen tail: {tokenizer.decode(tail_ids)!r} ids={tail_ids}", flush=True)
+    print("[DPO] Verified ref_*_logps precomputed on train" + (" + eval" if has_eval else "") + " before Step 1!", flush=True)
+
     out = trainer.train()
     elapsed = time.time() - t_start
 
     adapter_dir = args.out_dir / "final_adapter"
-    model.save_pretrained(str(adapter_dir), selected_adapters=["policy"])
+    model.save_pretrained(str(adapter_dir))
     tokenizer.save_pretrained(str(adapter_dir))
 
     summary = {

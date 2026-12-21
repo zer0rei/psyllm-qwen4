@@ -6,8 +6,11 @@
     "annomi_high": 110,
     "used": 18277
   },
-  "training_loss": 0.7234,
+  "training_loss_resumed_segment": 0.7234,
+  "training_loss_note": "HF Trainer reports training_loss over resumed steps 751-1366",
   "global_step": 1366,
+  "packed_sequences": 10926,
+  "resumed_from_checkpoint": "checkpoint-750",
   "elapsed_sec_resumed_part": 7095.2,
   "peak_vram_gb": 31.04,
   "total_ccu_spent_stage1": 45.99,
