@@ -300,6 +300,10 @@ def main() -> None:
 
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    # Bypass TRL 1.20.0's hash_module(), which copies all 36B params to CPU FP32 and SHA-256s them!
+    import trl.trainer.dpo_trainer as _dpo_mod
+    sft_mtime = int(args.sft_adapter.stat().st_mtime) if args.sft_adapter.exists() else 0
+    _dpo_mod.hash_module = lambda _module: f"sft_{args.sft_adapter.name}_{sft_mtime}"
     t_start = time.time()
 
     print(f"[DPO] Loading base {BASE_MODEL_ID} ...", flush=True)
