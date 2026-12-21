@@ -28,6 +28,6 @@ We test two upgrades:
 - `eval/rubric.md` — Evaluation protocol comparing Base Qwen4, PsyLLM-8B, SFT, and SFT+DPO.
 
 ## Compute Split (Colab)
-- **Free CPU:** Data audit, cleaning, deduplication, formatting, rubric prep.
+- **CPU:** Data audit, cleaning, deduplication, formatting, rubric prep.
 - **A100 80 GB High-RAM:** `Qwen4-35B-A3B` QLoRA SFT, DPO, and GGUF export.
 - **L4 24 GB:** `PsyLLM-8B` baseline eval and `CBT-Bench` grading.
